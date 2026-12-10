@@ -1,25 +1,17 @@
 {
     "contact": {
-        "location": "Konya, Türkiye",
-        "email": "mustafw42@gmail.com",
-        "phone": "Not added yet."
+        "location": "Ariana, Tunisia",
+        "email": "bouchahouaahlem@gmail.com",
+        "phone": "Not published."
     },
     "social": [
         {
             "label": "GitHub",
-            "href": "https://github.com/xkintaro"
+            "href": "https://github.com/ahlem56"
         },
         {
-            "label": "Discord",
-            "href": "https://discord.gg/NSQk27Zdkv"
-        },
-        {
-            "label": "Instagram",
-            "href": "https://instagram.com/xkintaro"
-        },
-        {
-            "label": "Linkedin",
-            "href": "https://www.linkedin.com/in/mustafa-tasal/"
+            "label": "LinkedIn",
+            "href": "https://linkedin.com/in/ahlem-bouchahoua-a028a6298"
         }
     ],
     "stack": {
@@ -139,4 +131,3 @@
         ]
     }
 }
-

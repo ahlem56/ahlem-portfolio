@@ -1,6 +1,6 @@
 import ScrollProgress from "@/components/layout/scroll-progress";
 import ManifestoFlow from "@/components/effects/manifesto-flow";
-import Hero from "@/components/sections/hero";
+import HeroScrollScene from "@/components/sections/hero-scroll-scene";
 import About from "@/components/sections/about";
 import Stack from "@/components/sections/stack";
 import Projects from "@/components/sections/projects";
@@ -14,33 +14,29 @@ export default function Home() {
 
       <main className="bg-background relative">
 
-        <Hero />
+        <HeroScrollScene><About /></HeroScrollScene>
 
         <div className="relative z-10 bg-background border-t border-border">
 
-          <section id="about">
-            <About />
-          </section>
-
-          <ManifestoFlow />
+          <ManifestoFlow philosophy />
 
           <section id="stack">
             <Stack />
           </section>
 
-          <ManifestoFlow reverse />
+          <ManifestoFlow reverse engineering />
 
           <section id="projects">
             <Projects />
           </section>
 
-          <ManifestoFlow />
+          <ManifestoFlow values />
 
           <section id="roadmap">
             <Roadmap />
           </section>
 
-          <ManifestoFlow reverse />
+          <ManifestoFlow reverse opportunities />
 
           <section id="contact">
             <Contact />

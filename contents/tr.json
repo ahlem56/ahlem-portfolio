@@ -1,8 +1,61 @@
 {
     "about": {
-        "intro": "**Temiz ve sürdürülebilir sistemler** kurmaya odaklanan bir *Full Stack Geliştiriciyim*.",
-        "description": "Sürekli **yeni şeyler öğrenmeyi** seven, öğrendiklerini pratiğe dökmeye çalışan biriyim. *Web* ve *masaüstü* uygulamaları geliştiriyorum. Basit, **pratik** ve **sürdürülebilir** araçlarla uğraşmayı seviyorum.",
-        "full": "Selam, ben **Kintaro**; gerçek adım **Mustafa**. Son birkaç yıldır aktif olarak yazılımla uğraşıyorum ve bu süreçte kendimi büyük ölçüde kendi projelerim ve denemelerim üzerinden geliştirdim.\n\nAğırlıklı olarak web geliştirme tarafında çalışıyorum; *React*, *Next.js*, *Laravel*, *TailwindCSS*, *PostgreSQL* ve *MySQL* gibi teknolojileri kullanıyorum. Bunların yanında *WinForms*, *C#* ve *Rust* ile masaüstü uygulamaları, *FFmpeg* ve *yt-dlp* gibi araçlarla da çeşitli projeler geliştiriyorum.\n\nYeni bir teknoloji ya da araç gördüğümde genellikle denemeye başlıyorum; öğrenmeyi seven biriyim ve bu da beni sürekli farklı alanlara çekiyor.\n\nProjelerimin olabildiğince **temiz, anlaşılır ve sürdürülebilir** olmasına önem veriyorum. Bu konuda biraz **takıntılıyım**; bazen gereksiz olduğunu bilsem bile kendi işimi zorlaştırabiliyorum.\n\nŞu anki hedefim, özellikle **backend ve sistem tasarımı** alanında gelişmek ve projelerimi daha profesyonel hale getirmek. Bunun yanında kendi sistemlerimi, kütüphanelerimi ve basit, pratik araçlar üretmek istiyorum."
+        "identifier": "[001]",
+        "title": "ABOUT",
+        "headline": [
+            {
+                "text": "I build beyond the model.",
+                "accent": false
+            },
+            {
+                "text": "Because intelligence alone isn't enough.",
+                "accent": true
+            },
+            {
+                "text": "It needs to be engineered into something that works.",
+                "accent": false
+            }
+        ],
+        "paragraphs": [
+            "My curiosity lies at the intersection of artificial intelligence and software engineering. From orchestrating LLM agents and designing RAG pipelines to building full-stack applications, I focus on turning complex ideas into meaningful, functional solutions.",
+            "Driven by curiosity and a desire to constantly evolve, I embrace complexity, challenge conventional approaches, and explore what's possible when intelligence meets engineering."
+        ],
+        "cta": "Read Full Version",
+        "card": {
+            "name": "AHLEM",
+            "signature": [
+                "Curious by nature.",
+                "Engineer by choice."
+            ],
+            "interactionLabel": "Interactive engineering identity badge",
+            "instructions": "Drag the badge to swing it. Use the left or right arrow key to nudge it; press Escape to settle it."
+        },
+        "modal": {
+            "label": "A LITTLE MORE ABOUT ME / 001",
+            "title": "The mind behind the code.",
+            "keywords": [
+                "Curiosity",
+                "Engineering",
+                "Intelligence"
+            ],
+            "introduction": "I'm **Ahlem Bouchahoua**, an AI & Software Engineer based in Tunisia. I graduated from **ESPRIT in 2026**, earning a National Engineering Degree in Computer Science, specializing in Software Engineering, with excellent honors.",
+            "sections": [
+                {
+                    "title": "What drives me is curiosity.",
+                    "body": "I've always been fascinated by understanding how things work, questioning why they work that way, and exploring how they could work better. Engineering gives me the freedom to turn that curiosity into something tangible."
+                },
+                {
+                    "title": "Intelligence meets engineering.",
+                    "body": "My interest in artificial intelligence goes beyond models and algorithms. I'm particularly drawn to the challenge of integrating intelligence into complete software systems."
+                }
+            ],
+            "separator": "···",
+            "closing": [
+                "Always curious.",
+                "Always evolving.",
+                "Always building."
+            ]
+        }
     },
     "manifesto": [
         "RADICAL TRANSPARENCY",
@@ -14,101 +67,291 @@
     ],
     "projects": [
         {
-            "id": "1",
-            "title": "Aether Media",
-            "category": "Medya Aracı",
+            "id": "pwc-audit-assistant",
+            "title": "AI-Powered IT Audit Assistant",
+            "category": "Generative AI · Enterprise Software",
             "year": "2026",
-            "description": "Aether Media, kullanıcıların medya dosyalarını (video, ses, görsel) toplu olarak hızlı, güvenli ve kolay bir şekilde dönüştürmelerini, sıkıştırmalarını, boyutlandırmalarını ve yeniden isimlendirmelerini sağlayan bir medya işleme aracıdır.\n\nRust dilinin performansı ve Tauri'nin hafif yapısı üzerine inşa edilmiştir. Arka planda FFmpeg'in gücünü kullanarak, karmaşık medya işlemlerini modern bir arayüzle sunar. Dosyalarınız asla bir sunucuya yüklenmez; tüm işlemler tamamen yerel olarak kendi cihazınızda gerçekleşir.",
-            "image": "/projects/20260427093247885.jpg",
-            "repo": "https://github.com/xkintaro/aether-media",
+            "description": "An intelligent audit platform that turns structured observations into traceable, AI-assisted reports through multi-agent orchestration, contextual retrieval and human validation.",
+            "image": "/projects/pwc/login.webp",
+            "repo": "",
+            "demo": "",
             "stack": [
-                "FFmpeg",
-                "Rust",
-                "Tauri",
+                "LangChain",
+                "Azure OpenAI",
+                "RAG",
+                "FastAPI",
                 "React",
-                "TailwindCSS"
+                "Microsoft Azure"
             ]
         },
         {
-            "id": "2",
-            "title": "Aether JS",
-            "category": "Kütüphane",
-            "year": "2026",
-            "description": "Aether JS, modern web geliştirme için tasarlanmış, headless ve utility-first bir JavaScript etkileşim yöneticisidir. Karmaşık JavaScript kodları yazmak yerine, yalnızca HTML data-aether-* niteliklerini kullanarak tamamen erişilebilir (a11y) modallar, sekmeler ve akordeonlar oluşturmanızı sağlar. TailwindCSS ve benzeri framework'lerle kusursuz uyum sağlayan kütüphane, stili tamamen size bırakarak durum yönetimine odaklanır. Odak hapsetme, dinamik DOM gözlemi, URL senkronizasyonu ve tema yönetimi sunar.",
-            "image": "/projects/20260427093247620.jpg",
-            "demo": "https://xkintaro.github.io/aether-js-documentation/en.html",
-            "repo": "https://github.com/xkintaro/aether-js",
-            "stack": [
-                "JavaScript"
-            ]
-        },
-        {
-            "id": "3",
-            "title": "File Manager",
-            "category": "Web Uygulaması",
+            "id": "smartcruit",
+            "title": "SmartCruit",
+            "category": "Machine Learning · NLP · Full-Stack Engineering",
             "year": "2025",
-            "description": "File Manager, cyberpunk esintili bir arayüze sahip, self-hosted bir dosya yönetimi uygulamasıdır. SQLite destekli şık ve modern bir web arayüzü üzerinden her türlü dosyayı yüklemenize, düzenlemenize, etiketlemenize ve filtrelemenize olanak tanır — harici bir veritabanı gerektirmez.\n\nTüm dosyalar yerel olarak makinenizde saklanır — bulut yok, üçüncü taraf sunucular yok. Dosyalarınızı yükleyin, etiketler ve anahtar kelimeler atayın ve güçlü filtreleme ile anında bulun. Uygulama, resimler ve videolar için otomatik olarak thumbnails oluşturarak tüm arşivinize görsel bir genel bakış sunar.",
-            "image": "/projects/20260305210513749.jpg",
-            "repo": "https://github.com/xkintaro/file-manager",
+            "description": "An intelligent recruitment platform that goes beyond keyword matching, connecting candidates with relevant opportunities through semantic CV analysis, machine learning and personalized recommendations.",
+            "image": "/projects/smartcruit/login.webp",
+            "repo": "",
+            "demo": "",
             "stack": [
-                "React",
-                "TailwindCSS",
-                "Node.js",
-                "SQLite"
+                "Spring Boot",
+                "Angular",
+                "Python",
+                "spaCy",
+                "Sentence Transformers",
+                "Random Forest",
+                "MySQL"
+            ]
+        },
+        {
+            "id": "speedygo",
+            "title": "SpeedyGo",
+            "category": "Applied AI · Intelligent Mobility · Full-Stack Engineering",
+            "year": "2025",
+            "description": "A unified mobility and logistics platform connecting trip booking, carpooling and parcel delivery with predictive pricing, sentiment analysis and intelligent service operations.",
+            "image": "/projects/speedygo/HomePage.webp",
+            "repo": "",
+            "demo": "",
+            "stack": [
+                "Angular",
+                "Spring Boot",
+                "Python",
+                "Flask",
+                "Random Forest",
+                "NLP",
+                "MySQL",
+                "Google Maps API"
             ]
         }
     ],
     "roadmap": [
         {
             "id": "01",
-            "year": "2022",
-            "description": "Yazılımla ilk kez lisede tanıştım. Nesne tabanlı programlama dersinde C# kullanarak programlamanın temellerini ve mantığını öğrendim.",
+            "year": "2021",
+            "label": "BAŞLANGIÇ",
+            "heading": "Merakın başladığı yer.",
+            "organization": "Lycée El Menzeh 6",
+            "qualification": "Deneysel Bilimler Bakaloryası",
+            "distinction": "Çok İyi Derece",
+            "description": "Çok İyi dereceyle mezun olarak mühendislik yolculuğumun bilimsel temelini attım; analitik düşünme ve problem çözmeye kalıcı bir ilgi geliştirdim.",
             "stack": [
-                "C#"
+                {
+                    "name": "Bilim",
+                    "key": "Science"
+                },
+                {
+                    "name": "Matematik",
+                    "key": "Mathematics"
+                },
+                {
+                    "name": "Problem Çözme",
+                    "key": "Problem Solving"
+                }
             ]
         },
         {
             "id": "02",
-            "year": "2023",
-            "description": "HTML, CSS ve ASP.NET öğrenerek statik ve dinamik web siteleri geliştirmeye başladım. Bu dönemde projelerimde veritabanı kullanmayı da öğrendim.",
+            "year": "2021–2023",
+            "label": "TEMELLERİ OLUŞTURMAK",
+            "heading": "Bir mühendis gibi düşünmeyi öğrenmek.",
+            "organization": "IPEIEM — El Manar Mühendislik Hazırlık Enstitüsü",
+            "logo": "/journey/ipeiem.png",
+            "qualification": "Mühendislik Hazırlık Eğitimi — MP (Matematik ve Fizik)",
+            "description": "Ulusal mühendislik okulları giriş sınavı için iki yıllık yoğun Matematik ve Fizik (MP) hazırlık eğitimini tamamladım; matematiksel temellerimi, analitik akıl yürütmemi, problem çözme becerilerimi ve düşünsel disiplinimi güçlendirdim.",
             "stack": [
-                "HTML",
-                "CSS",
-                "ASP.NET",
-                "MySQL"
+                {
+                    "name": "Matematik",
+                    "key": "Mathematics"
+                },
+                {
+                    "name": "Fizik",
+                    "key": "Physics"
+                },
+                {
+                    "name": "Mantık",
+                    "key": "Logic"
+                },
+                {
+                    "name": "Algoritmalar",
+                    "key": "Algorithms"
+                }
             ]
         },
         {
             "id": "03",
-            "year": "2024",
-            "description": "Lisedeki son yılımdı. CSS ile arayüz geliştirme konusunda kendimi iyice ilerlettim ve staj yaptığım yerde ASP.NET ile çalışmaya devam ettim.",
+            "year": "2023",
+            "label": "MÜHENDİSLİK YOLU",
+            "heading": "Mantığı yazılıma dönüştürmek.",
+            "organization": "ESPRIT — Özel Mühendislik ve Teknoloji Okulu",
+            "logo": "/journey/esprit.svg",
+            "qualification": "Bilgisayar Mühendisliği — Yazılım Mühendisliği",
+            "description": "Mühendislik eğitimine başlayarak yazılım mimarisi, programlama, veritabanları ve eksiksiz uygulamalar geliştirme ilkeleri konusunda daha derin bir anlayış kazanmaya başladım.",
             "stack": [
-                "HTML",
-                "CSS",
-                "ASP.NET",
-                "MySQL"
+                {
+                    "name": "Yazılım Mühendisliği",
+                    "key": "Software Engineering"
+                },
+                {
+                    "name": "Nesne Yönelimli Programlama",
+                    "key": "Object-Oriented Programming"
+                },
+                {
+                    "name": "Veritabanları",
+                    "key": "Databases"
+                },
+                {
+                    "name": "Yazılım Mimarisi",
+                    "key": "Software Architecture"
+                }
             ]
         },
         {
             "id": "04",
-            "year": "2025",
-            "description": "Lise sonrasında React, Node.js, Tailwind CSS ve MongoDB gibi modern teknolojilere yöneldim. Bu süreçte birçok web sitesi ve uygulama geliştirdim. Ek olarak Python ile kendi kullanımıma yönelik çeşitli araçlar yazmaya başladım.",
+            "year": "2024",
+            "label": "İLK PROFESYONEL DENEYİM",
+            "heading": "Teoriden gerçek dünya geliştirmesine.",
+            "organization": "MEDIANET",
+            "logo": "/journey/medianet-transparent.png",
+            "qualification": "Full-Stack Web Geliştirme Stajyeri",
+            "period": "Temmuz – Ağustos 2024",
+            "description": "Teknik bir soru-cevap topluluk platformu geliştirerek akademik bilgimi işlevsel bir web uygulamasına dönüştürdüm ve full-stack mühendislik becerilerimi güçlendirdim.",
             "stack": [
-                "React",
-                "Node.js",
-                "TailwindCSS",
-                "MongoDB"
+                {
+                    "name": "Laravel",
+                    "key": "Laravel",
+                    "icon": "/stack/laravel.svg",
+                    "technology": true
+                },
+                {
+                    "name": "React",
+                    "key": "React",
+                    "icon": "/stack/react.svg",
+                    "technology": true
+                },
+                {
+                    "name": "PHP",
+                    "key": "PHP",
+                    "icon": "/stack/php.svg",
+                    "technology": true
+                },
+                {
+                    "name": "MySQL",
+                    "key": "MySQL",
+                    "icon": "/stack/mysql.svg",
+                    "technology": true
+                }
             ]
         },
         {
             "id": "05",
-            "year": "2026",
-            "description": "PostAjans'ta stajyer olarak çalışmaya başladım ve burada ağırlıklı olarak Laravel üzerine yoğunlaştım. Bunun yanında boş zamanlarımda Next.js ile web projeleri geliştiriyor; Tauri, FFmpeg gibi teknolojileri de kullanarak çeşitli kişisel projeler üretiyorum.",
+            "year": "2025",
+            "label": "YAPAY ZEKÂYA GEÇİŞ",
+            "heading": "Yazılımın zekâ kazandığı an.",
+            "organization": "MEDIANET",
+            "logo": "/journey/medianet-transparent.png",
+            "qualification": "Yazılım ve Yapay Zekâ Mühendisliği Stajyeri",
+            "period": "Haziran – Ağustos 2025",
+            "description": "SmartCruit ve SpeedyGo gibi akademik projeler aracılığıyla deneyimimi yapay zekâya taşıdım; makine öğrenmesi, doğal dil işleme, anlamsal eşleştirme ve akıllı hizmetleri full-stack mühendislikle birleştirdim.",
             "stack": [
-                "Laravel",
-                "Next.js",
-                "PostgreSQL"
-            ]
+                {
+                    "name": "Python",
+                    "key": "Python",
+                    "icon": "/stack/python.svg",
+                    "technology": true
+                },
+                {
+                    "name": "NLP",
+                    "key": "NLP"
+                },
+                {
+                    "name": "Makine Öğrenmesi",
+                    "key": "Machine Learning"
+                },
+                {
+                    "name": "Spring Boot",
+                    "key": "Spring Boot",
+                    "icon": "/stack/toolkit/spring.svg",
+                    "technology": true
+                },
+                {
+                    "name": "Angular",
+                    "key": "Angular",
+                    "icon": "/stack/toolkit/angular.svg",
+                    "technology": true
+                }
+            ],
+            "emphasis": true
+        },
+        {
+            "id": "06",
+            "year": "2026",
+            "label": "YENİ BİR MÜHENDİSLİK DÖNEMİ",
+            "heading": "Zekâyı mühendislikle buluşturmak.",
+            "organization": "PwC Tunisia — Risk Assurance Services",
+            "logo": "/journey/pwc.svg",
+            "qualification": "Yapay Zekâ Mühendisliği Stajyeri — Bitirme Projesi",
+            "period": "Şubat – Temmuz 2026",
+            "description": "Çok ajanlı orkestrasyon, RAG, bulut hizmetleri ve insan odaklı yapay zekâ yönetişimini birleştiren, yapay zekâ destekli bir BT denetim asistanı tasarladım ve geliştirdim.",
+            "stack": [
+                {
+                    "name": "LangChain",
+                    "key": "LangChain",
+                    "icon": "/stack/toolkit/langchain.svg",
+                    "technology": true
+                },
+                {
+                    "name": "RAG",
+                    "key": "RAG"
+                },
+                {
+                    "name": "Azure OpenAI",
+                    "key": "Azure OpenAI",
+                    "icon": "/stack/toolkit/azure-openai.svg",
+                    "technology": true
+                },
+                {
+                    "name": "FastAPI",
+                    "key": "FastAPI",
+                    "icon": "/stack/toolkit/fastapi.svg",
+                    "technology": true
+                },
+                {
+                    "name": "React",
+                    "key": "React",
+                    "icon": "/stack/react.svg",
+                    "technology": true
+                }
+            ],
+            "achievement": {
+                "qualification": "Bilgisayar Mühendisliği Ulusal Mühendislik Diploması",
+                "specialization": "Yazılım Mühendisliği",
+                "institution": "ESPRIT",
+                "distinction": "Mükemmel Derece"
+            }
+        },
+        {
+            "id": "07",
+            "year": "ŞİMDİ",
+            "label": "BİR SONRAKİ BÖLÜM",
+            "heading": "Daima gelişmek.",
+            "organization": "Yapay Zekâ ve Yazılım Mühendisi",
+            "qualification": "",
+            "description": "Yapay zekâ, makine öğrenmesi ve bulut teknolojilerinde uzmanlığımı derinleştirirken anlamlı ve teknik açıdan iddialı projelere katkı sağlayabileceğim ilk tam zamanlı mühendislik fırsatımı arıyorum.",
+            "stack": [
+                {
+                    "name": "Üretken Yapay Zekâ",
+                    "key": "Generative AI"
+                },
+                {
+                    "name": "Bulut Bilişim",
+                    "key": "Cloud Computing"
+                },
+                {
+                    "name": "Sürekli Öğrenme",
+                    "key": "Continuous Learning"
+                }
+            ],
+            "availability": "Yeni fırsatlara açığım"
         }
     ]
 }

@@ -1,17 +1,22 @@
 "use client";
 
 import { motion, useTransform, useScroll, useSpring } from "framer-motion";
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/providers/language-provider";
 import { useMediaQuery, BREAKPOINTS } from "@/hooks/use-media-query";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { ProjectModal } from "@/components/modals/project-modal";
 import type { ProjectItem } from "@/types/project";
-import { RichText } from "@/lib/markdown";
+import { pwcProject } from "@/contents/projects/pwc";
+import { smartcruitProject } from "@/contents/projects/smartcruit";
+import { speedygoProject } from "@/contents/projects/speedygo";
+import styles from "@/components/projects/project-case-study.module.css";
+import preview from "@/components/projects/project-preview.module.css";
 
 export default function Projects() {
     const { content, dict } = useLanguage();
+    const projects = useMemo(() => content.projects.map((project, index) => index === 0 ? pwcProject : index === 1 ? smartcruitProject : index === 2 ? speedygoProject : project), [content.projects]);
 
     const isDesktop = useMediaQuery(BREAKPOINTS.xl);
 
@@ -59,7 +64,7 @@ export default function Projects() {
             clearTimeout(timeout);
             resizeObserver.disconnect();
         };
-    }, [isDesktop, content.projects]);
+    }, [isDesktop, projects]);
 
     const { scrollYProgress } = useScroll({
         target: targetRef,
@@ -102,18 +107,19 @@ export default function Projects() {
 
                             <BlurReveal>
                                 <h2 className="title">
-                                    {dict.title.projects}
+                                    PROJECTS
                                 </h2>
                             </BlurReveal>
 
                             <BlurReveal>
                                 <p className="mt-4 text-muted-foreground text-lg">
-                                    <RichText>{dict.projectsIntro}</RichText>
+                                    <span className="block text-[10px] tracking-[.2em] uppercase text-[#b6c9a4] mb-3">Selected work</span>
+                                    Intelligence in practice.
                                 </p>
                             </BlurReveal>
                         </div>
                         <div className="flex flex-col w-full max-w-full px-container gap-container">
-                            {content.projects.map((project: ProjectItem) => (
+                            {projects.map((project: ProjectItem) => (
                                 <ProjectCard
                                     key={project.id}
                                     project={project}
@@ -140,13 +146,14 @@ export default function Projects() {
 
                                 <BlurReveal>
                                     <h2 className="title">
-                                        {dict.title.projects}
+                                        PROJECTS
                                     </h2>
                                 </BlurReveal>
 
                                 <BlurReveal>
                                     <p className="mt-4 text-5xl font-light leading-tight">
-                                        <RichText>{dict.projectsIntro}</RichText>
+                                        <span className="block text-[10px] tracking-[.2em] uppercase text-[#b6c9a4] mb-5">Selected work</span>
+                                        Intelligence in practice.
                                     </p>
                                 </BlurReveal>
 
@@ -163,7 +170,7 @@ export default function Projects() {
 
                         </div>
 
-                        {content.projects.map((project: ProjectItem) => (
+                        {projects.map((project: ProjectItem) => (
                             <ProjectCard
                                 key={project.id}
                                 project={project}
@@ -193,9 +200,15 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
     return (
         <BlurReveal>
             <div
-                className="group relative w-full xl:w-[45vw] aspect-4/3 shrink-0 xl:mx-6 perspective-1000 cursor-pointer"
+                className={`group relative w-full xl:w-[45vw] aspect-4/3 shrink-0 xl:mx-6 perspective-1000 cursor-pointer ${preview.card}`}
+                data-project-preview={project.id}
             >
                 <div className="relative w-full h-full overflow-hidden bg-muted border border-border/50 transition-all duration-700 ease-out group-hover:border-foreground/20 group-focus-within:border-foreground/20">
+                    {project.caseStudy ? <div className={styles.featuredPreview} data-featured-project>
+                        <div className={styles.featuredMeta}><span>{project.number} / {project.company}</span><span>{project.year}</span></div>
+                        <div className={styles.featuredImage}><Image src={project.image} alt={`${project.title} — login interface`} fill sizes="(max-width: 1280px) 90vw, 45vw" className={`object-contain ${preview.cover}`} /></div>
+                        <div><span className={styles.featuredCategory}>{project.category}</span><h3 className={`${styles.featuredTitle} ${preview.title}`}>{project.title}</h3></div>
+                    </div> : <>
                     <div className="absolute inset-0 z-0">
                         <Image
                             src={project.image}
@@ -203,11 +216,10 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                             fill
                             sizes="(max-width: 1280px) 100vw, 45vw"
                             loading="lazy"
-                            className="object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 group-focus-within:opacity-100 group-focus-within:scale-105 transition-all duration-1000 grayscale group-hover:grayscale-0 group-focus-within:grayscale-0"
+                            className={`object-cover ${preview.cover}`}
                         />
                         <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
                     </div>
-
                     <div className="absolute inset-0 z-10 flex flex-col justify-between p-6 xl:p-12">
                         <div className="flex justify-between items-start">
                             <div className="overflow-hidden">
@@ -226,6 +238,7 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                             {project.title}
                         </h3>
                     </div>
+                    </>}
 
                 </div>
                 <button

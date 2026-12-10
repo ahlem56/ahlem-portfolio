@@ -1,106 +1,28 @@
 "use client";
-
-import Image from "next/image";
-import { useLanguage } from "@/providers/language-provider";
-import { BlurReveal } from "@/components/effects/blur-reveal";
-import {
-    HoverCard,
-    HoverCardContent,
-    HoverCardTrigger,
-} from "@/components/ui/hover-card";
-import type { StackItem } from "@/types/stack";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Pause, Play } from "lucide-react";
+import { toolkit } from "@/contents/toolkit";
+import { TechnologyMarquee } from "@/components/stack/technology-marquee";
+import { useToolkitReducedMotion } from "@/components/stack/use-toolkit-reduced-motion";
+import styles from "./stack.module.css";
 
 export default function Stack() {
-    const { content, dict } = useLanguage();
-
-    const categories = [
-        {
-            title: dict.frontendStack,
-            items: content.stack?.frontend || [],
-        },
-        {
-            title: dict.backendStack,
-            items: content.stack?.backend || [],
-        },
-        {
-            title: dict.databaseStack,
-            items: content.stack?.database || [],
-        },
-        {
-            title: dict.toolsStack,
-            items: content.stack?.tools || [],
-        },
-    ];
-
-    return (
-        <section className="w-full bg-background text-foreground overflow-hidden relative py-16 md:py-24 lg:py-32 xl:py-40 2xl:py-36">
-
-            <div className="h-full flex flex-col px-container container mx-auto">
-                <div className="flex flex-col gap-4 mb-16">
-                    <BlurReveal>
-                        <span className="title-counter">[002]</span>
-                    </BlurReveal>
-
-                    <BlurReveal>
-                        <h2 className="title">{dict.title.stack}</h2>
-                    </BlurReveal>
-                </div>
-
-                <div className="flex flex-col gap-container mb-6">
-                    {categories.map((category, catIndex) => (
-                        <BlurReveal key={category.title}>
-                            <div>
-                                <div className="flex items-center gap-3 mb-6">
-                                    <span className="text-[10px] font-mono tracking-widest text-muted-foreground/40">
-                                        0{catIndex + 1}
-                                    </span>
-                                    <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground">
-                                        {category.title}
-                                    </h3>
-                                </div>
-
-                                <div className="flex items-center gap-6 flex-wrap mb-6">
-                                    {category.items.map((item: StackItem) => (
-                                        <HoverCard key={item.name} openDelay={50} closeDelay={50}>
-                                            <HoverCardTrigger asChild>
-                                                <div className="group flex items-center gap-3 py-2.5 px-1 shrink-0 cursor-default">
-                                                    <div className="transition-all duration-500 ease-out opacity-50 grayscale group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110">
-                                                        <Image src={item.icon} alt={item.name} width={20} height={20} unoptimized={item.icon.endsWith('.svg')} />
-                                                    </div>
-                                                    <span className="text-sm tracking-wide text-muted-foreground transition-colors duration-500 ease-out group-hover:text-foreground">
-                                                        {item.name}
-                                                    </span>
-                                                </div>
-                                            </HoverCardTrigger>
-                                            <HoverCardContent
-                                                side="top"
-                                                align="center"
-                                                className="w-auto p-4 flex flex-col items-center justify-center gap-4 bg-background/95 backdrop-blur-xl border border-border/50 shadow-2xl rounded-2xl overflow-hidden"
-                                            >
-                                                <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
-                                                <div className="absolute inset-0 bg-linear-to-tr from-foreground/5 to-transparent pointer-events-none" />
-
-                                                <div className="relative p-3 rounded-xl bg-secondary/50 ring-1 ring-border/50 shadow-inner group-hover:scale-110 transition-transform duration-500">
-                                                    <Image src={item.icon} alt={item.name} width={36} height={36} className="drop-shadow-lg" unoptimized={item.icon.endsWith('.svg')} />
-                                                </div>
-                                                <div className="flex flex-col items-center justify-center gap-1 z-10">
-                                                    <span className="text-sm font-bold tracking-[0.15em] uppercase text-foreground">
-                                                        {item.name}
-                                                    </span>
-                                                    <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">
-                                                        {category.title}
-                                                    </span>
-                                                </div>
-                                            </HoverCardContent>
-                                        </HoverCard>
-                                    ))}
-                                </div>
-                            </div>
-                        </BlurReveal>
-                    ))}
-                </div>
-
+    const [paused, setPaused] = useState(false);
+    const reduced = useToolkitReducedMotion();
+    const reveal = { initial: reduced ? false as const : { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .2 }, transition: { duration: .7 } };
+    return <section className={styles.section} aria-labelledby="toolkit-title">
+        <div className={styles.inner}>
+            <header className={styles.header}>
+                <motion.div {...reveal} className={styles.index}><span>[002]</span><h2 id="toolkit-title">STACK</h2></motion.div>
+            </header>
+            <div className={styles.controls}><span>Explore the toolkit</span>
+                {reduced ? <span>Scroll each row to explore</span> : <button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+                    {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}{paused ? "Resume motion" : "Pause motion"}
+                </button>}
             </div>
-        </section>
-    );
+            <div className={styles.rows}>{toolkit.map((category, index) => <TechnologyMarquee key={category.id} category={category} index={index} paused={paused} />)}</div>
+            <p className={styles.note}>A considered toolkit, shaped by projects and continuous learning.<span>Hover, focus or tap a technology for context.</span></p>
+        </div>
+    </section>;
 }

@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+
 
 export function Preloader() {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const timer = setTimeout(() => {
             setIsLoading(false);
             document.body.style.overflow = "";
@@ -31,7 +32,7 @@ export function Preloader() {
                         y: "-100%",
                         transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] }
                     }}
-                    className="fixed inset-0 z-99999 flex flex-col items-center justify-center bg-background pointer-events-auto"
+                    className="portfolio-preloader fixed inset-0 z-99999 flex flex-col items-center justify-center bg-background pointer-events-auto"
                 >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
@@ -83,14 +84,7 @@ export function Preloader() {
 
                             <div className="absolute inset-3 rounded-full border border-border/50 bg-secondary/5 backdrop-blur-md" />
 
-                            <Image
-                                src="/logo.png"
-                                alt="Logo"
-                                width={56}
-                                height={56}
-                                className="object-contain z-10"
-                                priority
-                            />
+                            <span className="relative z-10 text-3xl font-semibold tracking-tighter">ab<span className="nav-brand-dot">.</span></span>
                         </div>
 
                     </motion.div>

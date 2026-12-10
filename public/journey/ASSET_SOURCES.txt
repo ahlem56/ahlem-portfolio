@@ -1,0 +1,17 @@
+﻿Journey identity assets — updated transparent presentation
+
+IPEIEM and MEDIANET: transparent PNG artwork supplied by the portfolio owner on December 10, 2026. Stored unchanged as ipeiem.png and medianet-transparent.png. These now replace the academic fallback icon and the older MEDIANET lockup in both languages.
+
+PwC and ESPRIT: existing authentic transparent SVG artwork retained for crisp rendering.
+https://www.pwc.com/content/pwc/script/network/parallax/PwC-logo.svg
+https://www.esprit.tn/wp-content/themes/esprit/assets/img/Logo_ESPRIT.svg
+
+Organization logos now render directly against the cards without pale containers or borders. A scoped SVG display filter lightens dark lettering for contrast while retaining colored artwork and transparent backgrounds. The original asset files are not recolored or overwritten.
+
+NVIDIA and Cisco issuer symbols use Simple Icons (CC0), with source geometry and brand-colored fills. Existing license: ../stack/toolkit/SIMPLE-ICONS-LICENSE.txt.
+https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/nvidia.svg
+https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/cisco.svg
+
+AWS and technology marks reuse the existing toolkit. See ../stack/toolkit/ASSET_SOURCES.md. Organization marks identify education, internship history and learning issuers; underlying brand rights remain with their owners. No digital badge or certificate image is fabricated.
+
+Original official downloads and hashes are documented in artifacts/journey/logo-sources.json. User-supplied additions are documented in artifacts/journey-logos/asset-review.json.

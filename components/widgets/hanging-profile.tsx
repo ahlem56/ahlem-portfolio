@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { User } from "lucide-react";
+import { useEffect, useId, useRef } from "react";
+import { BrainCircuit } from "lucide-react";
+import { useLanguage } from "@/providers/language-provider";
 
 export function HangingProfile() {
+  const { content } = useLanguage();
+  const card = content.about.card;
+  const helpId = useId();
+  const reducedMotion = useRef(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const ropeRef = useRef<SVGLineElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -26,6 +31,10 @@ export function HangingProfile() {
   useEffect(() => {
     let animationFrameId = 0;
     let isVisible = false;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => { reducedMotion.current = preference.matches; };
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
 
     const updatePhysics = () => {
       if (!isVisible) {
@@ -33,7 +42,11 @@ export function HangingProfile() {
         return;
       }
 
-      if (!state.current.isDragging) {
+      if (!state.current.isDragging && reducedMotion.current) {
+        state.current.angle = 0;
+        state.current.velocity = 0;
+        state.current.currentLength = ropeLength;
+      } else if (!state.current.isDragging) {
 
         state.current.currentLength += (ropeLength - state.current.currentLength) * 0.1;
 
@@ -56,8 +69,8 @@ export function HangingProfile() {
           targetLength = ropeLength * 0.3;
         }
 
-        state.current.angle += (targetAngle - state.current.angle) * 0.4;
-        state.current.currentLength += (targetLength - state.current.currentLength) * 0.4;
+        state.current.angle += (targetAngle - state.current.angle) * (reducedMotion.current ? 1 : 0.4);
+        state.current.currentLength += (targetLength - state.current.currentLength) * (reducedMotion.current ? 1 : 0.4);
         state.current.velocity = 0;
       }
 
@@ -121,6 +134,7 @@ export function HangingProfile() {
       cleanupDragRef.current?.();
       stopLoop();
       observer.disconnect();
+      preference.removeEventListener("change", updatePreference);
     };
   }, []);
 
@@ -163,7 +177,7 @@ export function HangingProfile() {
   };
 
   return (
-    <div ref={containerRef} className="relative w-[300px] h-[350px] flex justify-center -mt-4">
+    <div ref={containerRef} className="hanging-profile-frame">
       <svg className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-visible">
         <line
           ref={ropeRef}
@@ -183,7 +197,22 @@ export function HangingProfile() {
       <div
         ref={boxRef}
         onPointerDown={handlePointerDown}
-        className="absolute top-0 flex flex-col items-center justify-center p-4 w-[140px] rounded-2xl bg-background/40 backdrop-blur-md border border-foreground/10 cursor-grab shadow-2xl select-none group hover:bg-background/60 transition-colors duration-300"
+        role="button" tabIndex={0} aria-describedby={helpId}
+        onKeyDown={event => {
+          if (!["ArrowLeft", "ArrowRight", "Enter", " ", "Escape"].includes(event.key)) return;
+          event.preventDefault();
+          if (event.key === "Escape" || reducedMotion.current) {
+            state.current.angle = 0;
+            state.current.velocity = 0;
+            state.current.currentLength = ropeLength;
+          } else {
+            const direction = event.key === "ArrowLeft" ? -1 : 1;
+            state.current.angle += direction * 0.12;
+            state.current.velocity = direction * 0.02;
+          }
+          wakePhysicsRef.current?.();
+        }}
+        className="about-hanging-card"
         style={{
           left: "50%",
           marginLeft: "-70px",
@@ -192,20 +221,15 @@ export function HangingProfile() {
           touchAction: "none"
         }}
       >
-        <div className="w-20 h-20 rounded-full overflow-hidden border border-foreground/20 mb-3 bg-foreground/5 flex items-center justify-center pointer-events-none group-hover:border-foreground/40 transition-colors duration-300">
-          <User className="w-10 h-10 text-foreground/40 group-hover:text-foreground/70 transition-colors duration-300" />
-        </div>
-        <div className="flex flex-col items-center gap-1 pointer-events-none">
-          <span className="text-xs font-bold tracking-[0.2em] text-foreground/80">
-            KINTARO
-          </span>
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            Developer
-          </span>
+        <div className="about-badge-symbol" aria-hidden="true"><BrainCircuit size={34} strokeWidth={1.25} /></div>
+        <div className="about-badge-copy">
+          <span className="about-badge-name">{card.name}</span>
+          <span className="about-badge-signature">{card.signature.map(line => <span key={line}>{line}</span>)}</span>
         </div>
 
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -mt-1 w-2.5 h-2.5 rounded-full border-2 border-foreground/20 bg-background" />
       </div>
+      <span id={helpId} className="sr-only">{card.instructions}</span>
     </div>
   );
 }

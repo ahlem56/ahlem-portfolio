@@ -1,0 +1,6 @@
+.cover { filter:grayscale(1); opacity:.6; transform:scale(1); transition:filter 1s ease-out,opacity 1s ease-out,transform 1s ease-out; }
+.title { opacity:.1; transition:opacity .5s ease-out .1s; }
+@media(hover:hover) { .card:hover .cover { filter:grayscale(0); opacity:1; transform:scale(1.05); }.card:hover .title { opacity:1; } }
+.card:has(button:focus-visible) .cover { filter:grayscale(0); opacity:1; transform:scale(1.05); }
+.card:has(button:focus-visible) .title { opacity:1; }
+@media(prefers-reduced-motion:reduce) { .cover,.title { transition:none; }.card:hover .cover,.card:has(button:focus-visible) .cover { transform:none; } }

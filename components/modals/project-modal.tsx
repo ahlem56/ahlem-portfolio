@@ -14,6 +14,9 @@ import type { ProjectItem } from "@/types/project";
 import { ShineButton } from "@/components/ui/shine-button";
 import { useRef } from "react";
 import { RichText } from "@/lib/markdown";
+import dynamic from "next/dynamic";
+const ProjectCaseStudyView = dynamic(() => import("@/components/projects/project-case-study").then(m => m.ProjectCaseStudyView), { loading: () => <p role="status" className="p-8">Loading project details?</p> });
+import styles from "@/components/projects/project-case-study.module.css";
 
 interface ProjectModalProps {
     open: boolean;
@@ -41,13 +44,14 @@ export function ProjectModal({ open, onOpenChange, project }: ProjectModalProps)
                     }
                 }}
                 showCloseButton={true}
-                className="flex flex-col sm:max-w-[800px] w-[95vw] max-h-[90vh] p-0 gap-0 border-border/50 bg-background/95 backdrop-blur-xl shrink-0"
+                className={project.caseStudy ? styles.dialog : "flex flex-col sm:max-w-[800px] w-[95vw] max-h-[90vh] p-0 gap-0 border-border/50 bg-background/95 backdrop-blur-xl shrink-0"}
             >
                 <DialogHeader className="sr-only">
                     <DialogTitle>{project.title}</DialogTitle>
                     <DialogDescription>{dict.projectDetails} {project.title}</DialogDescription>
                 </DialogHeader>
 
+                {project.caseStudy ? <ProjectCaseStudyView key={project.slug} project={project} /> : <>
                 <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent z-10" />
 
                 <div className="overflow-y-auto w-full h-full flex-1" data-lenis-prevent="true">
@@ -137,6 +141,7 @@ export function ProjectModal({ open, onOpenChange, project }: ProjectModalProps)
                 </div>
 
                 <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent z-10" />
+                </>}
             </DialogContent>
         </Dialog>
     );

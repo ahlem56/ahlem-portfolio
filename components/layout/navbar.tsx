@@ -1,317 +1,130 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback, useId } from "react";
-import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, useId, type MouseEvent } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { ArrowUpRight, Github, Menu, X } from "lucide-react";
+import { profile } from "@/contents/profile";
+import { HERO_ENTRANCE, useHeroEntrance } from "@/providers/hero-motion-provider";
 import LanguageSwitcher from "@/components/widgets/language-switcher";
-import ThemeSwitcher from "@/components/widgets/theme-switcher";
 import { useLanguage } from "@/providers/language-provider";
 import { useLenis } from "@/providers/smooth-scroll-provider";
+import { useSectionNavigation } from "@/hooks/use-section-navigation";
 
 export default function Navbar() {
   const { dict } = useLanguage();
+  const entrance = useHeroEntrance();
   const lenis = useLenis();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const [dimensions, setDimensions] = useState({
-    screenWidth: 1920,
-    containerWidth: 1280,
-    scrollHeight: 800,
-  });
-
-  const dummyRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const mobileMenuId = useId();
-
+  const navigate = useSectionNavigation();
+  const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
+  const [floating, setFloating] = useState(false);
+  const floatingRef = useRef(false);
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(true);
+  const menu = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const links = [
+    { label: dict.nav.about, id: "about" },
+    { label: dict.nav.projects, id: "projects" },
+    { label: dict.nav.contact, id: "contact" },
+  ];
 
-  const bgOpacity = useTransform(scrollY, [0, dimensions.scrollHeight], [0, 1]);
-  const backdropBlur = useTransform(scrollY, [0, dimensions.scrollHeight], [0, 16]);
-  const backdropFilter = useMotionTemplate`blur(${backdropBlur}px)`;
-
-  const py = useTransform(scrollY, [0, dimensions.scrollHeight], [24, 12]);
-
-  const startWidth = Math.max(dimensions.screenWidth, dimensions.containerWidth);
-  const navMaxWidth = useTransform(scrollY, [0, dimensions.scrollHeight], [startWidth, dimensions.containerWidth]);
-
-  const navLinks = useMemo(() => [
-    { name: dict.nav.home, href: "#home" },
-    { name: dict.nav.about, href: "#about" },
-    { name: dict.nav.stack, href: "#stack" },
-    { name: dict.nav.projects, href: "#projects" },
-    { name: dict.nav.roadmap, href: "#roadmap" },
-    { name: dict.nav.contact, href: "#contact" },
-  ], [dict.nav]);
-
+  useMotionValueEvent(scrollY, "change", value => {
+    const next = value > window.innerHeight * 0.6;
+    if (floatingRef.current !== next) { floatingRef.current = next; setFloating(next); }
+  });
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const updateDimensions = () => {
-      setDimensions({
-        screenWidth: window.innerWidth,
-        scrollHeight: window.innerHeight,
-        containerWidth: dummyRef.current ? dummyRef.current.getBoundingClientRect().width : 1280,
-      });
+    const update = () => {
+      const next = window.scrollY > window.innerHeight * 0.6;
+      if (floatingRef.current !== next) { floatingRef.current = next; setFloating(next); }
     };
-
-    updateDimensions();
-    window.addEventListener("resize", updateDimensions);
-    return () => window.removeEventListener("resize", updateDimensions);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
   }, []);
 
   useEffect(() => {
-    const overflowVal = isMobileMenuOpen ? "hidden" : "";
-    document.body.style.overflow = overflowVal;
-    document.documentElement.style.overflow = overflowVal;
-
-    if (isMobileMenuOpen) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
-    }
-
-    return () => {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-      lenis?.start();
-    };
-  }, [isMobileMenuOpen, lenis]);
-
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
-
-    const menuButton = menuButtonRef.current;
-    const header = headerRef.current;
-    const desktop = window.matchMedia("(min-width: 1280px)");
-    const closeOnDesktop = () => {
-      if (desktop.matches) setIsMobileMenuOpen(false);
-    };
-    const focusMenu = () => mobileMenuRef.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+    if (!open) return;
+    const trigger = menuButton.current;
+    const main = document.querySelector("main");
+    const wasInert = main?.inert ?? false;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (main) main.inert = true;
+    lenis?.stop();
+    const focusMenu = () => menu.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
     const frame = requestAnimationFrame(focusMenu);
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      // Radix dropdowns manage their own keyboard navigation and Escape key.
+    const keydown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || (event.target instanceof Element && event.target.closest('[data-slot="dropdown-menu-content"]'))) return;
-
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setIsMobileMenuOpen(false);
-      } else if (event.key === "Tab") {
-        const controls = Array.from(headerRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? [])
-          .filter(element => element.getClientRects().length > 0);
-        const first = controls[0];
-        const last = controls[controls.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last?.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first?.focus();
-        }
-      }
+      if (event.key === "Escape") { event.preventDefault(); setOpen(false); }
+      if (event.key !== "Tab") return;
+      const controls = Array.from(header.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled])') ?? [])
+        .filter(element => element.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     };
-
     const containFocus = (event: FocusEvent) => {
       if (!(event.target instanceof Element)) return;
-      if (headerRef.current?.contains(event.target) || event.target.closest('[data-slot="dropdown-menu-content"]')) return;
-      focusMenu();
+      if (!header.current?.contains(event.target) && !event.target.closest('[data-slot="dropdown-menu-content"]')) focusMenu();
     };
-
-    closeOnDesktop();
-    desktop.addEventListener("change", closeOnDesktop);
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", keydown);
     document.addEventListener("focusin", containFocus);
-
     return () => {
       cancelAnimationFrame(frame);
-      desktop.removeEventListener("change", closeOnDesktop);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", keydown);
       document.removeEventListener("focusin", containFocus);
-      if (menuButton?.isConnected && menuButton.getClientRects().length) {
-        menuButton.focus({ preventScroll: true });
-      } else {
-        header?.querySelector<HTMLElement>('a[href]')?.focus({ preventScroll: true });
-      }
+      document.body.style.overflow = overflow;
+      if (main) main.inert = wasInert;
+      lenis?.start();
+      if (restoreFocus.current && trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
-  }, [isMobileMenuOpen]);
+  }, [open, lenis]);
 
-  const scrollToSection = useCallback((e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const targetId = href.replace("#", "");
-    const elem = document.getElementById(targetId);
-
-    if (elem || targetId === "home") {
-      setIsMobileMenuOpen(false);
-
-      setTimeout(() => {
-        let navbarHeight = 80;
-        if (headerRef.current) {
-          const currentHeight = headerRef.current.offsetHeight;
-          const currentScroll = window.scrollY;
-          const currentPy = currentScroll >= dimensions.scrollHeight
-            ? 12
-            : 24 - (currentScroll / dimensions.scrollHeight) * 12;
-          const heightDifference = (currentPy - 12) * 2;
-          navbarHeight = Math.max(currentHeight - heightDifference, 0);
-        }
-
-        const isDesktop = dimensions.screenWidth >= 1280;
-        const isAboutOnDesktop = targetId === "about" && isDesktop;
-
-        if (lenis) {
-          lenis.scrollTo(targetId === "home" ? 0 : elem!, {
-            offset: targetId === "home" ? 0 : isAboutOnDesktop ? 0 : -navbarHeight,
-            duration: 1.5,
-          });
-        } else {
-          if (targetId === "home") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          } else if (elem) {
-            const rect = elem.getBoundingClientRect();
-            const offsetPosition = rect.top + window.scrollY - (isAboutOnDesktop ? 0 : navbarHeight);
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: "smooth",
-            });
-          }
-        }
-      }, 100);
-    }
-  }, [lenis, dimensions.scrollHeight, dimensions.screenWidth]);
+  function go(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    restoreFocus.current = false;
+    setOpen(false);
+    navigate(event, id);
+  }
 
   return (
-    <motion.header
-      ref={headerRef}
-      role={isMobileMenuOpen ? "dialog" : undefined}
-      aria-modal={isMobileMenuOpen ? true : undefined}
-      aria-label={isMobileMenuOpen ? dict.nav.menuLabel : undefined}
-      style={{
-        paddingTop: py,
-        paddingBottom: py,
-      }}
-      className="fixed top-0 left-0 right-0 z-100 transition-colors duration-300"
-    >
-      <div ref={dummyRef} className="container invisible absolute pointer-events-none -z-50" />
-
-      <motion.div
-        style={{
-          opacity: bgOpacity,
-          backdropFilter,
-          WebkitBackdropFilter: backdropFilter,
-        }}
-        className="absolute inset-0 bg-background/75 border-b border-border/40 -z-10 pointer-events-none"
-      />
-
-      <motion.nav
-        style={{
-          maxWidth: navMaxWidth,
-        }}
-        className="mx-auto px-container flex items-center justify-between w-full"
-      >
-        <Link
-          href="#home"
-          onClick={(e) => scrollToSection(e, "#home")}
-          className="relative z-110 flex items-center gap-2 group"
-        >
-          <span className="text-xl sm:text-2xl font-black tracking-tighter uppercase text-foreground transition-all duration-300 group-hover:opacity-70">
-            kintaro
-          </span>
-        </Link>
-
-        <div className="hidden xl:flex items-center gap-8">
-          <ul className="flex items-center gap-6">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
-                  className="relative text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground group py-2"
-                >
-                  {link.name}
-                  <span className="absolute bottom-0 left-0 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-full" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <ThemeSwitcher />
-          </div>
+    <motion.header ref={header} initial="hidden" animate={entrance}
+      variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { delay: HERO_ENTRANCE.details, duration: 0.65 } }, still: { opacity: 1, transition: { duration: 0 } } }}
+      className="cinematic-nav" data-floating={floating} data-menu-open={open}
+      role={open ? "dialog" : undefined} aria-modal={open || undefined} aria-label={open ? dict.nav.menuLabel : undefined}>
+      <nav className="cinematic-nav-inner" aria-label="Main navigation">
+        <a className="nav-identity" href="#home" onClick={event => go(event, "home")}>
+          <span>{profile.name}</span><small>{profile.title}</small>
+        </a>
+        <a className="nav-profile" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="@ahlem56 on GitHub (opens a new tab)">
+          <Github size={14} aria-hidden="true" /><span>@ahlem56</span><ArrowUpRight size={12} aria-hidden="true" />
+        </a>
+        <div className="nav-desktop-links">
+          {links.map(link => <a key={link.id} href={`#${link.id}`} onClick={event => go(event, link.id)}>{link.label}</a>)}
+          <a className="nav-cv" href={profile.cv} download>CV <ArrowUpRight size={13} aria-hidden="true" /></a>
         </div>
-
-        <div className="flex xl:hidden items-center gap-4">
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setIsMobileMenuOpen(prev => !prev)}
-            className="relative z-110 p-2 text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md"
-            aria-label={isMobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls={isMobileMenuOpen ? mobileMenuId : undefined}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        <div className="nav-end">
+          <span className="nav-availability"><i aria-hidden="true" />Open to work <span className="nav-location">&middot; Based in Tunisia</span></span>
+          <button ref={menuButton} type="button" className="nav-menu-toggle" onClick={() => { restoreFocus.current = true; setOpen(value => !value); }}
+            aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu} aria-expanded={open} aria-controls={open ? menuId : undefined}>
+            {open ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
-      </motion.nav>
-
+      </nav>
       <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            ref={mobileMenuRef}
-            id={mobileMenuId}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-90 bg-background xl:hidden flex flex-col h-dvh w-screen"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(var(--primary-rgb),0.05),transparent)] pointer-events-none" />
-            <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
-
-            <div className="flex flex-col flex-1 pt-24 sm:pt-32 pb-24 sm:pb-12 px-container overflow-y-auto relative z-10">
-              <ul className="flex flex-col gap-6 sm:gap-8">
-                {navLinks.map((link, i) => (
-                  <motion.li
-                    key={link.name}
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: 0.1 + (i * 0.05),
-                      duration: 0.5,
-                      ease: [0.22, 1, 0.36, 1]
-                    }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={(e) => scrollToSection(e, link.href)}
-                      className="group flex items-baseline"
-                    >
-                      <span className="text-4xl font-black tracking-tighter uppercase text-foreground transition-all duration-300 group-hover:pl-4 group-hover:text-primary">
-                        {link.name}
-                      </span>
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="mt-8 flex items-center justify-between"
-              >
-                <div className="flex items-center gap-4">
-                  <LanguageSwitcher />
-                  <ThemeSwitcher />
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
+        {open && <motion.div ref={menu} id={menuId} className="cinematic-menu"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}>
+          <p className="menu-label">Ahlem Bouchahoua / Portfolio</p>
+          {links.map((link, index) => <a key={link.id} href={`#${link.id}`} onClick={event => go(event, link.id)}>
+            <small>0{index + 1}</small>{link.label}<ArrowUpRight size={25} aria-hidden="true" />
+          </a>)}
+          <div className="menu-footer">
+            <a className="nav-cv" href={profile.cv} download>Download CV <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <LanguageSwitcher />
+          </div>
+        </motion.div>}
       </AnimatePresence>
     </motion.header>
   );

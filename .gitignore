@@ -37,3 +37,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local audit output, caches and private source material
+/artifacts/
+/.npm-cache/
+/private/
+/originals/
+/tmp/
+*.log
+*.mp4
+[Rr]apport*.pdf
+!.env.example
+
+*.key
+*.pfx
+*.p12
+*.tmp
+*.bak
+*.orig

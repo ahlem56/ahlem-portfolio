@@ -1,3 +1,40 @@
+export type ProjectScreenshot = {
+    id: string;
+    title: string;
+    description: string;
+    width: number;
+    height: number;
+    src?: string;
+    availabilityNote?: string;
+};
+export type ArchitectureNode = { id: string; label: string; technologies: string[]; description: string; accent?: string };
+export type ProjectPerspective = { name: string; title: string; description: string; features: string[] };
+export type MatchingFlow = { stages: ArchitectureNode[]; connections: { from: string; to: string; label?: string }[]; note: string };
+export type ProjectCaseStudy = {
+    editorial?: Partial<Record<"label" | "title" | "coverAlt" | "overviewHeading" | "challengeHeading" | "solutionHeading" | "galleryHeading" | "galleryDescription" | "capabilitiesHeading" | "engineeringHeading" | "architectureSubtitle" | "contributionHeading" | "contributionIntro" | "technologiesHeading" | "resultsHeading" | "limitationsHeading" | "footer" | "period" | "assetNote", string>>;
+    subtitle: string;
+    overview: string[];
+    challenge: string;
+    solution: string;
+    gallery: ProjectScreenshot[];
+    features: { title: string; description: string; icon: "identity" | "ingestion" | "priority" | "chat" | "agents" | "human" | "quality" | "export" | "security" | "management" }[];
+    architecture?: { nodes: ArchitectureNode[]; connections: { from: string; to: string; label: string }[]; note: string };
+    agents?: { name: string; description: string; kind: "orchestration" | "specialist" | "governance" }[];
+    rag?: { ingestion: { label: string; description: string }[]; generation: { label: string; description: string }[]; note: string };
+    perspectives?: ProjectPerspective[];
+    mobility?: {
+        domains: ProjectPerspective[];
+        engines: { name: string; title: string; method: string; description: string; stages: string[]; note: string }[];
+        publication: string;
+    };
+    matching?: MatchingFlow;
+    skillDemo?: { candidate: string; role: string; candidateSkills: string[]; requiredSkills: string[]; options: string[] };
+    contribution: string[];
+    technologyGroups: { name: string; technologies: { name: string; icon?: string; light?: boolean }[] }[];
+    results: { value: string; label: string }[];
+    validationContext: string;
+    limitations: string[];
+};
 export type ProjectItem = {
     id: string;
     title: string;
@@ -8,4 +45,11 @@ export type ProjectItem = {
     demo?: string;
     repo?: string;
     stack?: string[];
+    slug?: string;
+    number?: string;
+    company?: string;
+    role?: string;
+    projectType?: string;
+    status?: string;
+    caseStudy?: ProjectCaseStudy;
 };

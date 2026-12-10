@@ -1,106 +1,90 @@
-"use client";
-
-import { ArrowUpRight } from "lucide-react";
+﻿"use client";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { ArrowUpRight, ArrowUp, ArrowDown, Copy, Check, Download, MapPin, Linkedin, Github } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
-import { BlurReveal } from "@/components/effects/blur-reveal";
-import { sanitizePhone } from "@/lib/utils";
-import { ShineButton } from "@/components/ui/shine-button";
+import { profile } from "@/contents/profile";
+import { contactCopy } from "@/contents/contact";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { useSectionNavigation } from "@/hooks/use-section-navigation";
+import styles from "./contact.module.css";
 
+const ease = [.22, 1, .36, 1] as const;
+function Reveal({ children, reduced, delay = 0, className }: { children: ReactNode; reduced: boolean; delay?: number; className?: string }) {
+    return <motion.div className={className} data-contact-reveal initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduced ? 0 : .65, delay: reduced ? 0 : delay, ease }}>{children}</motion.div>;
+}
+function MagneticEmail({ href, label, reduced }: { href: string; label: string; reduced: boolean }) {
+    const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+    const x = useMotionValue(0), y = useMotionValue(0), arrowX = useMotionValue(0), arrowY = useMotionValue(0);
+    const spring = { stiffness: 240, damping: 28, mass: .5 };
+    const smoothX = useSpring(x, spring), smoothY = useSpring(y, spring), smoothArrowX = useSpring(arrowX, spring), smoothArrowY = useSpring(arrowY, spring);
+    const enabled = finePointer && !reduced;
+    function reset() { x.set(0); y.set(0); arrowX.set(0); arrowY.set(0); }
+    useEffect(() => { if (!enabled) { x.set(0); y.set(0); arrowX.set(0); arrowY.set(0); } }, [enabled, x, y, arrowX, arrowY]);
+    function move(event: PointerEvent<HTMLDivElement>) {
+        if (!enabled || event.pointerType !== "mouse") return;
+        const box = event.currentTarget.getBoundingClientRect();
+        const dx = Math.max(-1, Math.min(1, (event.clientX - box.x - box.width / 2) / (box.width / 2)));
+        const dy = Math.max(-1, Math.min(1, (event.clientY - box.y - box.height / 2) / (box.height / 2)));
+        x.set(dx * 14); y.set(dy * 14); arrowX.set(dx * 4); arrowY.set(dy * 4);
+    }
+    return <div className={styles.magneticZone} onPointerMove={move} onPointerLeave={reset} data-contact-magnetic-zone>
+        <motion.a href={href} aria-label={label} className={styles.magnetic} data-contact-magnetic data-magnet-enabled={enabled} style={{ x: smoothX, y: smoothY }} whileHover={enabled ? { scale: 1.035 } : undefined} whileFocus={reduced ? undefined : { scale: 1.025 }} transition={spring}>
+            <motion.span style={{ x: smoothArrowX, y: smoothArrowY }}><ArrowUpRight size={52} strokeWidth={1.25} aria-hidden="true"/></motion.span>
+        </motion.a>
+    </div>;
+}
 export default function Contact() {
-    const { content, dict } = useLanguage();
-
-    return (
-        <section className="relative pt-24 md:pt-32 xl:pt-48 bg-background overflow-hidden border-t border-border/50">
-
-            <div className="container mx-auto px-container relative z-10">
-
-                <div className="flex flex-col items-center text-center max-w-5xl mx-auto">
-
-                    <div className="flex flex-col gap-4 mb-16 lg:mb-32">
-                        <BlurReveal>
-                            <span className="title-counter">
-                                [005]
-                            </span>
-                        </BlurReveal>
-
-                        <BlurReveal>
-                            <h2 className="title">
-                                {dict.title.contact}
-                            </h2>
-                        </BlurReveal>
-                        <BlurReveal>
-                            <p className="text-lg mt-3 max-w-xl italic font-medium tracking-tight text-foreground/60">
-                                {dict.contactIntroText}
-                            </p>
-                        </BlurReveal>
-                    </div>
-                </div>
-
-                <div className="flex flex-col w-full max-w-5xl mx-auto mb-12 sm:mb-24 xl:mb-40 border-t border-border/50">
-                    <BlurReveal>
-                        <a
-                            href={`mailto:${content.contact.email}`}
-                            className="group flex flex-col md:flex-row md:items-center justify-between py-10 md:py-14 border-b border-border/50 transition-all duration-700 hover:px-8"
-                        >
-                            <span className="text-sm font-mono tracking-widest text-muted-foreground uppercase mb-4 md:mb-0 transition-colors duration-500 group-hover:text-foreground">
-                                {dict.sendEmail}
-                            </span>
-                            <div className="flex items-center gap-8">
-                                <span className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground transition-all duration-500 group-hover:text-primary group-hover:scale-[1.02] origin-left md:origin-right">
-                                    {content.contact.email}
-                                </span>
-                                <div className="w-10 h-10 rounded-full border border-border/50 items-center justify-center bg-background group-hover:bg-foreground group-hover:border-foreground transition-all duration-700 shrink-0 opacity-0 -translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 hidden md:flex">
-                                    <ArrowUpRight className="w-6 h-6 text-foreground group-hover:text-background transition-colors duration-500" />
-                                </div>
-                            </div>
-                        </a>
-                    </BlurReveal>
-                    <BlurReveal>
-                        <a
-                            href={`tel:${sanitizePhone(content.contact.phone)}`}
-                            className="group flex flex-col md:flex-row md:items-center justify-between py-10 md:py-14 border-b border-border/50 transition-all duration-700 hover:px-8"
-                        >
-                            <span className="text-sm font-mono tracking-widest text-muted-foreground uppercase mb-4 md:mb-0 transition-colors duration-500 group-hover:text-foreground">
-                                {dict.directLine}
-                            </span>
-                            <div className="flex items-center gap-8">
-                                <span className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground transition-all duration-500 group-hover:text-primary group-hover:scale-[1.02] origin-left md:origin-right">
-                                    {content.contact.phone}
-                                </span>
-                                <div className="w-10 h-10 rounded-full border border-border/50 items-center justify-center bg-background group-hover:bg-foreground group-hover:border-foreground transition-all duration-700 shrink-0 opacity-0 -translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 hidden md:flex">
-                                    <ArrowUpRight className="w-6 h-6 text-foreground group-hover:text-background transition-colors duration-500" />
-                                </div>
-                            </div>
-                        </a>
-                    </BlurReveal>
-                </div>
-
-                <div className="w-full flex flex-col md:flex-row items-center justify-between pb-12 xl:py-12 xl:border-t border-border/50 gap-8">
-
-                    <div className="text-sm font-mono tracking-widest text-muted-foreground uppercase flex items-center gap-4 max-xl:hidden">
-                        <span>© 2026</span>
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary/50" />
-                        <span>KINTARO. {dict.allRightsReserved}</span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-center gap-4">
-                        {content.social.map((link: { label: string; href: string }) => (
-                            <BlurReveal key={link.label}>
-                                <ShineButton
-                                    href={link.href}
-                                    className="h-14 px-8"
-                                    shineClassName="w-6 bg-background/20 dark:bg-background/20"
-                                >
-                                    <span className="relative z-10 flex items-center gap-3 text-sm font-medium tracking-widest uppercase">
-                                        {link.label}
-                                        <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                                    </span>
-                                </ShineButton>
-                            </BlurReveal>
-                        ))}
-                    </div>
-                </div>
+    const { language } = useLanguage();
+    const copy = contactCopy[language];
+    const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+    const navigate = useSectionNavigation();
+    const section = useRef<HTMLElement>(null), visible = useInView(section, { amount: .08 });
+    const [copyState, setCopyState] = useState<"idle" | "copying" | "copied" | "error">("idle");
+    const timer = useRef<number | null>(null), mounted = useRef(true), pending = useRef(false);
+    const emailHref = `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio Inquiry — ${profile.name}`)}`;
+    useEffect(() => { mounted.current = true; return () => { mounted.current = false; if (timer.current !== null) window.clearTimeout(timer.current); }; }, []);
+    async function copyEmail() {
+        if (pending.current) return;
+        pending.current = true; setCopyState("copying");
+        if (timer.current !== null) window.clearTimeout(timer.current);
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+            await navigator.clipboard.writeText(profile.email);
+            if (mounted.current) setCopyState("copied");
+        } catch {
+            if (mounted.current) setCopyState("error");
+        } finally {
+            pending.current = false;
+            if (mounted.current) timer.current = window.setTimeout(() => setCopyState("idle"), 2600);
+        }
+    }
+    const message = copyState === "copied" ? copy.copied : copyState === "copying" ? copy.copying : copyState === "error" ? copy.copyError : "";
+    return <section ref={section} className={styles.section} data-contact-section data-running={visible && !reduced} aria-labelledby="contact-headline">
+        <div className={styles.inner}>
+            <Reveal reduced={reduced} className={styles.header}><p className={styles.identifier}>[005] <span aria-hidden="true">—</span> {copy.label}</p><p className={styles.availability}><span aria-hidden="true"/>{copy.availability}</p></Reveal>
+            <h2 id="contact-headline" className={styles.headline} aria-label={copy.headline.join(" ")}>
+                {copy.headline.map((line, index) => <motion.span key={line} className={styles.lineMask} aria-hidden="true" initial={reduced ? "visible" : "hidden"} whileInView="visible" viewport={{ once: true, amount: .1 }}><motion.span data-contact-headline-line className={index === 2 ? `${styles.serif} font-serif` : undefined} variants={{ hidden: { y: "105%", opacity: .5 }, visible: { y: 0, opacity: 1, transition: { duration: reduced ? 0 : .85, delay: reduced ? 0 : .06 * index, ease } } }}>{line}</motion.span></motion.span>)}
+            </h2>
+            <Reveal reduced={reduced} delay={.1}><p className={styles.description}>{copy.description}</p></Reveal>
+            <Reveal reduced={reduced} className={styles.contactArea}>
+                <div className={styles.invitation}><p className={styles.eyebrow}>{copy.prompt}</p><h3>{copy.invitation}</h3><a href={emailHref} className={styles.emailAction}>{copy.emailAction}<ArrowUpRight size={19} strokeWidth={1.4} aria-hidden="true"/></a></div>
+                <MagneticEmail href={emailHref} label={`${copy.emailAction}: ${profile.email}`} reduced={reduced}/>
+            </Reveal>
+            <Reveal reduced={reduced} delay={.05} className={styles.emailBlock}>
+                <div className={styles.emailRow}><a href={emailHref}>{profile.email}</a><button type="button" className={styles.copyButton} aria-label={copy.copyLabel} onClick={copyEmail} disabled={copyState === "copying"} data-contact-copy>{copyState === "copied" ? <Check size={19} strokeWidth={1.5} aria-hidden="true"/> : <Copy size={18} strokeWidth={1.5} aria-hidden="true"/>}</button></div>
+                <p className={styles.copyStatus} role="status" aria-live="polite" data-copy-state={copyState}>{message}</p>
+            </Reveal>
+            <div className={styles.professionalLinks} aria-label={copy.label}>
+                <Reveal reduced={reduced}><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-contact-link="linkedin"><Linkedin size={20} strokeWidth={1.4} aria-hidden="true"/><span>LinkedIn</span><ArrowUpRight className={styles.linkArrow} size={18} aria-hidden="true"/></a></Reveal>
+                <Reveal reduced={reduced} delay={.04}><a href={profile.github} target="_blank" rel="noopener noreferrer" data-contact-link="github"><Github size={20} strokeWidth={1.4} aria-hidden="true"/><span>GitHub</span><ArrowUpRight className={styles.linkArrow} size={18} aria-hidden="true"/></a></Reveal>
+                <Reveal reduced={reduced} delay={.08}><a href={profile.cv} download data-contact-link="cv"><Download size={20} strokeWidth={1.4} aria-hidden="true"/><span>{copy.cv}</span><ArrowDown className={styles.downloadArrow} size={18} aria-hidden="true"/></a></Reveal>
+                <Reveal reduced={reduced} delay={.12}><div className={styles.location}><MapPin size={20} strokeWidth={1.4} aria-hidden="true"/><span>{copy.location.replace("{country}", profile.country[language])}</span></div></Reveal>
             </div>
-        </section>
-    );
+            <Reveal reduced={reduced}><footer className={styles.footer}>
+                <div><p>{profile.name.toUpperCase()} © 2026</p><span>{profile.title}</span><a className={styles.license} href="/template-license.txt" target="_blank" rel="noopener noreferrer">{copy.license}</a></div>
+                <a href="#home" onClick={event => navigate(event, "home")} className={styles.backToTop} data-contact-top>{copy.top}<ArrowUp size={17} strokeWidth={1.4} aria-hidden="true"/></a>
+            </footer></Reveal>
+        </div>
+    </section>;
 }

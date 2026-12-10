@@ -1,0 +1,194 @@
+[
+  {
+    "file": "angular.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/angular/angular-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "9666f86466e1175ba5e0c685fb423123e93a544732fd7b241e92a192cbb613ab"
+  },
+  {
+    "file": "aws.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original.svg",
+    "license": "Devicon MIT; AWS trademark retained",
+    "sha256": "5b4d8371d79a5c0d3a27ea4e929f772e68d47f7d267496bf9211d5f60fcf8084"
+  },
+  {
+    "file": "axios.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/axios/axios-plain.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "73d48d6fb3d1705492de4f338be6164aa97b73b6f07e33c4ac460d25da1b6155"
+  },
+  {
+    "file": "azure-blob.svg",
+    "source": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip#Azure_Public_Service_Icons/Icons/general/10780-icon-service-Blob-Block.svg",
+    "license": "Microsoft Azure architecture icon terms; unchanged service icon",
+    "sha256": "649cdb593d0c7f56a227e4c28df40a3e5c489e303867d32502af2ee4b4865ea3"
+  },
+  {
+    "file": "azure-container-apps.svg",
+    "source": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip#Azure_Public_Service_Icons/Icons/other/02884-icon-service-Worker-Container-App.svg",
+    "license": "Microsoft Azure architecture icon terms; unchanged service icon",
+    "sha256": "b53c7e6b7af75b25c04231a7dff85074f0c32cc1c306376350c0c8df0cb64417"
+  },
+  {
+    "file": "azure-openai.svg",
+    "source": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip#Azure_Public_Service_Icons/Icons/ai + machine learning/03438-icon-service-Azure-OpenAI.svg",
+    "license": "Microsoft Azure architecture icon terms; unchanged service icon",
+    "sha256": "4859f2c78b6b81acbbaf94e7348cb7dcbe97955a038be903de01cf46a7206aad"
+  },
+  {
+    "file": "azure-search.svg",
+    "source": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip#Azure_Public_Service_Icons/Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg",
+    "license": "Microsoft Azure architecture icon terms; unchanged service icon",
+    "sha256": "f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38"
+  },
+  {
+    "file": "azure-sql.svg",
+    "source": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip#Azure_Public_Service_Icons/Icons/databases/10130-icon-service-SQL-Database.svg",
+    "license": "Microsoft Azure architecture icon terms; unchanged service icon",
+    "sha256": "a26124a2b188ccf910520c935c726f7364e0f5935d7a4319ebcab9c80a40e475"
+  },
+  {
+    "file": "azure.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/azure/azure-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "7923db83e3f9755bd412241a683fa996fb7a9d0259b5084de449e6be92f7ca20"
+  },
+  {
+    "file": "docker.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1"
+  },
+  {
+    "file": "entra.svg",
+    "source": "https://download.microsoft.com/download/3/1/a/31a56038-856a-4489-88e4-ee5a1c4352be/Microsoft%20Entra%20architecture%20icons%20-%20Oct%202023.zip?wt.mc_id=microsoftentraicons_downloadmicrosoftentraicons_content_cnl_csasci#Microsoft Entra architecture icons - Oct 2023/Microsoft Entra color icons SVG/Microsoft Entra ID color icon.svg",
+    "license": "Microsoft Entra architecture icon terms; unchanged icon",
+    "sha256": "efd9f54562bfb78bf3c77aecdd5fc31b61fce8a1cec78c4370b41fc470e54eda"
+  },
+  {
+    "file": "express.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "27ec7e3d21d59102c046a96277877abf78aa9d7ad244277345d9c395486d42d4"
+  },
+  {
+    "file": "fastapi.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "7ef41f6a363b00ff595e6d0b933c025c92cbfae29dc1df24b2f6eb8b476ee486"
+  },
+  {
+    "file": "flask.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "7a27bb8cb739a080c285066c16c75828bc2eca4d76fa06eff76d556e0274a9d7"
+  },
+  {
+    "file": "github.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "45262793de6292206a895ed63593cdb1eaed82074173f7f4b5bdb3e427ca805a"
+  },
+  {
+    "file": "hibernate.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/hibernate/hibernate-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "4948181bdbeead662ae7f5a76c252285176f896bf55e56b973176b12513d7515"
+  },
+  {
+    "file": "huggingface.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/huggingface/huggingface-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "3b54de1f78f35be6d6bf908444124689caba53cea63e0857d72d4373c327077d"
+  },
+  {
+    "file": "java.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d"
+  },
+  {
+    "file": "jwt.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/jwt/jwt-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "fa706d70270e1280bc9d5cc98ec2d7549c9a5d1e7a3413bd1edca61a13647c18"
+  },
+  {
+    "file": "kubernetes.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "fb31e4163238978201cfde0601728ee5168b74e476c32c37739bed626fa281ae"
+  },
+  {
+    "file": "langchain.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/langchain.svg",
+    "license": "Simple Icons CC0; brand color applied to monochrome geometry",
+    "sha256": "3ab96dbbc1a0ea806834eab1f9d144819bdd9fb880cd91dffb6f1b6df0a54a16"
+  },
+  {
+    "file": "nginx.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nginx/nginx-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "a28c7002fda6748bb018fa5f89ba3d38c622db720d65aa88668208a3cc839900"
+  },
+  {
+    "file": "oauth.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/oauth/oauth-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "a4040dba46f380d2637b1fef8f2393c3cf960108287f2e8339461249ae9e32ae"
+  },
+  {
+    "file": "openai.svg",
+    "source": "https://cdn.openai.com/brand/openai-logos.zip",
+    "license": "OpenAI brand guidelines https://openai.com/brand/; unchanged white Blossom",
+    "sha256": "01d158767c4eec0e47bd617e67759c33da0accd1438be1a8d29dfdb99ce87285"
+  },
+  {
+    "file": "pydantic.svg",
+    "source": "https://raw.githubusercontent.com/pydantic/brand/main/pydantic-logo-square-120px-transparent.svg",
+    "license": "Original brand asset; brand rights retained",
+    "sha256": "404be5a4a13512bd2e2f33b59ee852b593eb9bc972417cd624b18963754a78cc"
+  },
+  {
+    "file": "rxjs.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/rxjs/rxjs-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "719f19d69e02c94cecec1a1423d7d634d31f3d96a9e6c26a6257d24ea21aebe5"
+  },
+  {
+    "file": "scikitlearn.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/scikitlearn/scikitlearn-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "d60362a1c43c5571876ebaab923f7783f6f7d3bd64bd78cca765a451dc5e92e2"
+  },
+  {
+    "file": "sentence-transformers.svg",
+    "source": "https://raw.githubusercontent.com/UKPLab/sentence-transformers/main/docs/img/logo.svg",
+    "license": "Original brand asset; brand rights retained",
+    "sha256": "922501543020a1c61f5be86dafe2ec76d1f9624e7a9c4ce2ea3c86bc2fa75737"
+  },
+  {
+    "file": "spacy.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/spacy.svg",
+    "license": "Simple Icons CC0; brand color applied to monochrome geometry",
+    "sha256": "b4d00d6852b24b8a70063620ecc365b8b6dc9207e807ce9a66da78e64302467d"
+  },
+  {
+    "file": "spring.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "4bae92720d27acb7d8cde3bed758a26aed07cd81c353f59ab379b8dd651ff973"
+  },
+  {
+    "file": "symfony.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/symfony/symfony-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "9efe9dd777673188b8ee15afad54c0f097ad73ecaf9510ff2acc17a40ce80004"
+  },
+  {
+    "file": "vite.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vite/vite-original.svg",
+    "license": "Devicon MIT; underlying brand trademarks retained",
+    "sha256": "4f1efe20dcae967dfe94ee5cab513caf5be12b9b1fe5ac9d0e73e352addcd678"
+  }
+]

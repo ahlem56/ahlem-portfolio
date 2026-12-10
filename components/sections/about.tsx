@@ -1,83 +1,77 @@
-"use client";
+﻿"use client";
 
+import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { BlurReveal } from "@/components/effects/blur-reveal";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useLanguage } from "@/providers/language-provider";
-import { useState } from "react";
 import { AboutModal } from "@/components/modals/about-modal";
 import { HangingProfile } from "@/components/widgets/hanging-profile";
-import { RichText } from "@/lib/markdown";
+
+type StatementWord = { text: string; accent: boolean };
+
+function RevealWord({ word, index, count, progress }: {
+  word: StatementWord; index: number; count: number; progress: MotionValue<number>;
+}) {
+  // Overlap four words for a fluid reading rhythm, rather than discrete flashes.
+  const start = index / (count + 3);
+  const end = (index + 4) / (count + 3);
+  // A functional transform keeps this tied to the measured headline, avoiding
+  // a native animation starting before the ancestor heading ref has attached.
+  const opacity = useTransform(progress, value => Math.max(0, Math.min(1, (value - start) / (end - start))));
+  return (
+    <span className="about-word">
+      <span className="about-word-base">{word.text}</span>
+      <motion.span className={`about-word-ink${word.accent ? " about-word-accent" : ""}`} style={{ opacity }}>
+        {word.text}
+      </motion.span>
+    </span>
+  );
+}
 
 export default function About() {
-    const { content, dict } = useLanguage();
-    const [isOpen, setIsOpen] = useState(false);
+  const { content } = useLanguage();
+  const about = content.about;
+  const [isOpen, setIsOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const statement = useRef<HTMLHeadingElement>(null);
+  const { scrollYProgress } = useScroll({ target: statement, offset: ["start 0.88", "end 0.48"] });
+  const words = about.headline.flatMap(sentence => sentence.text.split(" ").map(text => ({ text, accent: sentence.accent })));
 
-    return (
-        <section className="w-full container-void bg-background text-foreground overflow-hidden relative">
-            <div className="container mx-auto px-container">
-                <div className="flex flex-col xl:flex-row gap-12 xl:gap-32">
-
-                    <div className="xl:w-1/4">
-                        <div className="flex flex-col gap-4 sticky top-32">
-
-                            <BlurReveal>
-                                <span className="title-counter">
-                                    [001]
-                                </span>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <h2 className="title relative z-10">
-                                    {dict.title.about}
-                                </h2>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <div className="mt-8 hidden xl:block">
-                                    <HangingProfile />
-                                </div>
-                            </BlurReveal>
-
-                        </div>
-                    </div>
-
-                    <div className="xl:w-3/4 flex flex-col gap-24">
-
-                        <div className="space-y-12">
-
-                            <BlurReveal>
-                                <h3 className="text-3xl md:text-5xl lg:text-6xl font-light leading-[1.1]">
-                                    <RichText>{content.about.intro}</RichText>
-                                </h3>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
-                                    <RichText>{content.about.description}</RichText>
-                                </p>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <>
-                                    <button
-                                        onClick={() => setIsOpen(true)}
-                                        className="group relative inline-flex cursor-pointer items-center gap-2 text-xl md:text-2xl font-medium py-2"
-                                    >
-                                        <span className="relative z-10 border-b-2 border-foreground/30 pb-1 group-hover:border-foreground transition-all duration-300">
-                                            {dict.readFullVersion}
-                                        </span>
-                                        <ArrowRight className="w-6 h-6" />
-                                    </button>
-
-                                    <AboutModal open={isOpen} onOpenChange={setIsOpen} />
-                                </>
-                            </BlurReveal>
-
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <div className="about-introduction">
+      <div className="about-editorial-grid">
+        <header className="about-section-marker">
+          <span className="about-section-number">{about.identifier}</span>
+          <h2 id="about-title">{about.title}</h2>
+        </header>
+        <div className="about-copy">
+          <h3 ref={statement} className="about-statement" aria-label={about.headline.map(sentence => sentence.text).join(" ")}>
+            <span aria-hidden="true">
+              {words.map((word, index) => (
+                <span key={`${index}-${word.text}`}>
+                  <RevealWord word={word} index={index} count={words.length} progress={scrollYProgress} />
+                  {index < words.length - 1 ? " " : null}
+                </span>
+              ))}
+            </span>
+          </h3>
+          <div className="about-paragraphs">
+            {about.paragraphs.map((paragraph, index) => (
+              <motion.p key={paragraph} initial={{ opacity: 0.65, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-24px" }}
+                transition={{ duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}>
+                {paragraph}
+              </motion.p>
+            ))}
+          </div>
+          <button ref={trigger} type="button" className="about-read-more" onClick={() => setIsOpen(true)}
+            aria-haspopup="dialog" aria-expanded={isOpen}>
+            <span>{about.cta}</span><ArrowRight size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="about-card-wrap"><HangingProfile /></div>
+      </div>
+      <AboutModal open={isOpen} onOpenChange={setIsOpen} returnFocusRef={trigger} />
+    </div>
+  );
 }

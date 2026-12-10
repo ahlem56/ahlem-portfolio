@@ -1,0 +1,103 @@
+import type { ProjectItem } from "@/types/project";
+
+// Primary source: SmartCruit internship report, chapters 1, 3–6; no benchmark is claimed.
+export const smartcruitProject: ProjectItem = {
+    id: "smartcruit", slug: "smartcruit-intelligent-recruitment", number: "02", title: "SmartCruit",
+    company: "MEDIANET", year: "2025", projectType: "Engineering Internship", role: "AI & Full-Stack Software Engineer Intern",
+    category: "Machine Learning · NLP · Full-Stack Engineering", status: "Functional internship application",
+    description: "An intelligent recruitment platform that goes beyond keyword matching, connecting candidates with relevant opportunities through semantic CV analysis, machine learning and personalized recommendations.",
+    image: "/projects/smartcruit/login.webp", stack: ["Spring Boot", "Angular", "Python", "spaCy", "Sentence Transformers", "Random Forest", "MySQL"],
+    caseStudy: {
+        subtitle: "Intelligence meets opportunity.",
+        editorial: {
+            label: "Selected project / 002", title: "SmartCruit — Intelligent Recruitment Platform", coverAlt: "SmartCruit authentication interface with a sanitized demonstration email",
+            overviewHeading: "Intelligence meets opportunity.", challengeHeading: "Beyond keyword matching.", solutionHeading: "Connecting talent with potential.",
+            galleryHeading: "Recruitment, reimagined.", galleryDescription: "Explore seven interfaces covering candidate discovery, intelligent matching, recruitment management, real-time communication and platform administration.",
+            capabilitiesHeading: "One platform. Three perspectives.", engineeringHeading: "Behind the intelligence.", architectureSubtitle: "A layered recruitment system with an integrated Python matching module.",
+            contributionHeading: "Engineering the connection.", contributionIntro: "During my internship within MEDIANET's technical environment, under professional supervision, I worked on architecture, full-stack development and the integration of intelligent CV analysis into the recruitment workflow.",
+            technologiesHeading: "The technologies behind the match.", resultsHeading: "Built to match. Designed to evolve.", limitationsHeading: "Room to evolve.",
+            footer: "Engineering internship project — source code not publicly available.", period: "June 16 – August 15, 2025",
+            assetNote: "Illustrative demonstration interfaces. Names, corporate logos, job listings, messages, scores and dashboard statistics represent sample data, not actual users, endorsements, commercial relationships, job offers or hiring activity. Personal contact details have been sanitized. The 39% and 79% values are individual example matches, not model accuracy. Some full-page captures retain visible stitching artifacts.",
+        },
+        overview: [
+            "During my engineering internship at MEDIANET, I designed and developed SmartCruit, an intelligent recruitment platform that combines natural language processing, machine learning and full-stack software engineering.",
+            "Rather than relying exclusively on traditional keyword filtering, SmartCruit analyzes candidate CVs and job requirements to provide contextual matching scores, identify missing skills and generate personalized recommendations.",
+            "The platform brings candidates, employers and administrators together within a unified recruitment ecosystem, supported by intelligent analysis, real-time communication and dedicated management tools.",
+        ],
+        challenge: "Traditional recruitment often relies on manual CV screening and rigid keyword filters, making equivalent skills and experiences difficult to recognize across different terminology. Candidates receive little feedback on their compatibility or how to improve. The challenge was to support application screening while providing meaningful feedback and actionable recommendations.",
+        solution: "SmartCruit extracts information from CVs, analyzes job requirements, evaluates semantic similarity and computes a matching score. It identifies missing skills, suggests relevant opportunities and retrieves learning resources. These capabilities are integrated with application management, messaging, interview scheduling and administrative analytics, while employers retain hiring decisions.",
+        gallery: [
+            { id: "login", src: "/projects/smartcruit/login.webp", width: 1315, height: 623, title: "The future of hiring.", description: "A unified authentication interface supporting traditional email and password authentication, Google sign-in, account registration and password recovery." },
+            { id: "jobs", src: "/projects/smartcruit/jobs.webp", width: 1151, height: 1080, title: "Intelligent job discovery.", description: "A candidate-oriented discovery interface combining keyword search, location-based filtering, employment preferences and detailed listings to explore relevant opportunities." },
+            { id: "matching", src: "/projects/smartcruit/matching.webp", width: 1291, height: 1074, title: "AI-powered matching & recommendations.", description: "Following an application, the matching module evaluates the CV against the selected offer, identifies missing skills and provides personalized job and training recommendations. The displayed 39% is an individual example match, not model accuracy." },
+            { id: "candidates", src: "/projects/smartcruit/candidates.webp", width: 1293, height: 962, title: "Intelligent candidate ranking.", description: "An employer workspace for reviewing profiles and matching scores, sorting applications, accessing CVs, communicating and scheduling interviews. Employers remain responsible for recruitment decisions." },
+            { id: "employer", src: "/projects/smartcruit/employer.webp", width: 1314, height: 631, title: "Recruitment analytics.", description: "A dedicated employer dashboard showing application trends, recruitment stages, offer status and processing activity. Displayed statistics are demonstration data, not verified business results." },
+            { id: "chat", src: "/projects/smartcruit/chat.webp", width: 1710, height: 894, title: "Real-time communication.", description: "WebSocket-powered messaging enables direct, bidirectional communication between candidates and employers throughout recruitment." },
+            { id: "admin", src: "/projects/smartcruit/admin.webp", width: 1327, height: 598, title: "Platform administration & analytics.", description: "A centralized administrative dashboard for overseeing users, companies, job offers, application activity and illustrative platform statistics." },
+        ],
+        features: [],
+        perspectives: [
+            { name: "Candidate", title: "Discover your potential.", description: "An intelligent experience that goes beyond applying, helping candidates understand their compatibility with opportunities and identify areas for professional development.", features: ["Account creation & profile management", "Job discovery & advanced filtering", "CV upload & online applications", "AI-generated matching scores", "Missing skills identification", "Personalized job recommendations", "YouTube training recommendations", "Real-time messaging", "Application notifications", "Interview confirmation & cancellation"] },
+            { name: "Employer", title: "Find the right talent.", description: "A recruitment workspace combining intelligent application analysis with practical tools for reviewing candidates, managing opportunities and coordinating recruitment.", features: ["Recruitment dashboard & analytics", "Job offer creation & management", "Candidate application management", "AI-assisted matching scores", "Candidate sorting & filtering", "CV review", "Application acceptance & rejection", "Interview scheduling", "Real-time candidate communication"] },
+            { name: "Administrator", title: "Oversee the ecosystem.", description: "A centralized back-office providing visibility and administrative control over the recruitment ecosystem.", features: ["User management", "Candidate & employer account administration", "Company management", "Job offer moderation", "Testimonial moderation", "Global platform monitoring", "Administrative dashboards & statistics"] },
+        ],
+        architecture: {
+            nodes: [
+                { id: "presentation", label: "Presentation", accent: "#cd9e97", technologies: ["Angular", "TypeScript", "HTML5", "CSS3", "RxJS", "Angular HttpClient"], description: "Angular renders the role-specific interfaces, manages workflows and dynamic updates, and communicates with secured backend REST APIs through HttpClient and RxJS." },
+                { id: "application", label: "Application", accent: "#a5bf91", technologies: ["Java", "Spring Boot", "REST APIs", "JWT"], description: "REST controllers expose the application endpoints. Business services handle users, offers and applications, authenticate requests using JWT and coordinate the Python matching module and supporting services." },
+                { id: "intelligence", label: "AI matching module", accent: "#9db6ca", technologies: ["Python", "spaCy", "Sentence Transformers", "scikit-learn", "Random Forest Classifier"], description: "The Python module extracts CV skills, compares semantic content, computes candidate-to-job matching scores and supports skill-gap and personalized recommendation processing. The report does not specify a separate Flask/FastAPI service or an inter-service protocol." },
+                { id: "data", label: "Data persistence", accent: "#9aaec5", technologies: ["MySQL", "JPA", "Hibernate"], description: "Spring Boot's data-access repositories use JPA/Hibernate to persist users, offers, CV-related information, applications, interviews and messages in MySQL." },
+                { id: "realtime", label: "Real-time communication", accent: "#b8acd0", technologies: ["WebSocket"], description: "Bidirectional communication supports instant messages and application-related notifications. The documented application sequence notifies the employer after the backend stores the application." },
+                { id: "external", label: "External integration", accent: "#c7b48d", technologies: ["YouTube Data API"], description: "Training-resource retrieval supplies learning recommendations associated with identified skill gaps. It supports the recommendation module, rather than providing a language-model or RAG service." },
+            ],
+            connections: [
+                { from: "presentation", to: "application", label: "CV & job identifier via secured REST APIs" },
+                { from: "application", to: "intelligence", label: "Matching-module coordination; transport not specified" },
+                { from: "application", to: "data", label: "Application & matching information via JPA/Hibernate" },
+                { from: "application", to: "realtime", label: "Messaging and application notifications" },
+                { from: "intelligence", to: "external", label: "Skill-gap learning resources" },
+            ],
+            note: "Simplified documented relationships, not a cloud deployment map. The candidate receives confirmation, matching information and recommendations, while WebSocket notifies the employer. No message broker, dedicated Python web framework or specific inter-service protocol is claimed.",
+        },
+        matching: {
+            stages: [
+                { id: "input", label: "CV & job offer", technologies: ["Document processing"], description: "The candidate submits a CV and selects a job offer. Together they supply the information for the intelligent matching process." },
+                { id: "analysis", label: "Intelligent CV analysis", technologies: ["Python", "spaCy"], description: "Natural language processing extracts relevant CV skills for structured comparison with job requirements." },
+                { id: "semantic", label: "Semantic analysis", technologies: ["Sentence Transformers", "Semantic Embeddings"], description: "CV and job-offer representations support contextual similarity beyond exact keyword overlap." },
+                { id: "score", label: "Matching score calculation", technologies: ["scikit-learn", "Random Forest Classifier"], description: "The report describes a Random Forest Classifier contributing to candidate-to-job matching. It does not document the feature vector, training dataset, tree count, scoring formula or calibration; none is inferred here." },
+                { id: "gaps", label: "Skill-gap identification", technologies: ["Skill comparison"], description: "Extracted candidate skills are compared with the selected job's requirements to identify missing competencies." },
+                { id: "recommendations", label: "Personalized recommendations", technologies: ["Recommendation logic", "YouTube Data API"], description: "Relevant job opportunities and learning resources are suggested, including training associated with identified skill gaps." },
+                { id: "outputs", label: "Candidate & employer outputs", technologies: ["Human review"], description: "Candidates receive confirmation, matching scores, missing skills, suggested jobs and training. Employers receive applications, matching information and notifications, with access to review and recruitment tools. People retain final hiring decisions." },
+            ],
+            connections: [
+                { from: "input", to: "analysis" }, { from: "input", to: "semantic" },
+                { from: "analysis", to: "gaps" }, { from: "semantic", to: "score" },
+                { from: "gaps", to: "recommendations" }, { from: "score", to: "outputs" }, { from: "recommendations", to: "outputs" },
+            ],
+            note: "A functional explanation of the documented capabilities, not the trained model's exact computation graph or execution schedule. NLP, semantic comparison, learned scoring and skill comparison are shown as related responsibilities, not an assumed strictly sequential model. Matching supports human decisions; it does not guarantee accuracy, fairness or unbiased outcomes.",
+        },
+        skillDemo: { candidate: "Alex — demonstration profile", role: "Data analyst — fictional opportunity", candidateSkills: ["Python", "SQL", "Excel"], requiredSkills: ["Python", "SQL", "Power BI"], options: ["Python", "SQL", "Excel", "Power BI"] },
+        contribution: [
+            "Analyzed recruitment workflows, functional requirements and UML models.",
+            "Developed Angular/TypeScript interfaces for candidates, employers and administrators.",
+            "Implemented Java/Spring Boot business services, REST APIs and MySQL persistence.",
+            "Integrated spaCy CV analysis, Sentence Transformers semantic matching and Random Forest-based functionality.",
+            "Implemented skill-gap feedback, personalized jobs and YouTube training recommendations.",
+            "Integrated WebSocket messaging, notifications and interview workflows.",
+            "Performed functional testing and technical documentation under professional supervision.",
+        ],
+        technologyGroups: [
+            { name: "AI & Machine Learning", technologies: [{ name: "Python", icon: "/stack/python.svg" }, { name: "spaCy", icon: "/stack/toolkit/spacy.svg" }, { name: "Sentence Transformers", icon: "/stack/toolkit/sentence-transformers.svg" }, { name: "scikit-learn", icon: "/stack/toolkit/scikitlearn.svg" }, { name: "Random Forest Classifier" }, { name: "NLP" }, { name: "Semantic Embeddings" }] },
+            { name: "Backend Engineering", technologies: [{ name: "Java", icon: "/stack/toolkit/java.svg" }, { name: "Spring Boot", icon: "/stack/toolkit/spring.svg" }, { name: "REST APIs" }, { name: "JPA" }, { name: "Hibernate", icon: "/stack/toolkit/hibernate.svg" }, { name: "JWT", icon: "/stack/toolkit/jwt.svg" }, { name: "WebSocket" }] },
+            { name: "Frontend Engineering", technologies: [{ name: "Angular", icon: "/stack/toolkit/angular.svg" }, { name: "TypeScript", icon: "/stack/typescript.svg" }, { name: "HTML5", icon: "/stack/html5.svg" }, { name: "CSS3", icon: "/stack/css3.svg" }, { name: "RxJS", icon: "/stack/toolkit/rxjs.svg" }] },
+            { name: "Database & External Services", technologies: [{ name: "MySQL", icon: "/stack/mysql.svg" }, { name: "YouTube Data API" }, { name: "Google Sign-In" }] },
+        ],
+        results: [{ value: "3", label: "Dedicated user roles · Candidate, Employer, Administrator" }, { value: "3", label: "Core AI technologies · spaCy, Sentence Transformers, Random Forest" }, { value: "Real-time", label: "Recruitment communication · WebSocket messaging & notifications" }],
+        validationContext: "SmartCruit demonstrates NLP and machine learning integrated with application management, personalized recommendations, real-time communication and administrative tools. These indicators describe engineering scope, not measured model performance. The report's sub-three-second matching target is a non-functional requirement, not a verified timing result.",
+        limitations: [
+            "The report supplies no formal accuracy, precision, recall, F1, generalization or bias benchmark. Application scores and dashboard statistics are illustrative, not evaluation or business metrics.",
+            "Future work includes more advanced AI recommendations, feedback-informed learning, interview preparation, CV creation and cloud deployment. LLMs, Docker/Kubernetes deployment and these enhancements are not claimed as implemented SmartCruit features.",
+            "Formal matching-quality, generalization and recruitment-bias assessment would be necessary before wider adoption. The platform supports employers and candidates; it does not automate final hiring decisions.",
+        ],
+    },
+};

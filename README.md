@@ -1,104 +1,47 @@
-<a href="README.md">
-  <img src="https://img.shields.io/badge/Language-English-blue?style=flat-square&logo=google-translate&logoColor=white" alt="English">
-</a>
-<a href="README-TR.md">
-  <img src="https://img.shields.io/badge/Language-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
-</a>
+﻿# Ahlem Bouchahoua — AI & Software Engineer
 
-  <br />
-  <br />
+Personal portfolio presenting engineering projects, technical skills, academic and professional milestones, certifications, and contact information. English and Turkish routes are available at `/en` and `/tr`; `/` redirects to `/en`.
 
-<div align="center">
-  <img src="readme-assets/readme-logo.png" width="120" height="120" />
-  <br />
-  <br />
+Built with Next.js App Router, React, TypeScript, Tailwind CSS, Framer Motion, Lenis and Radix UI. Project galleries and interactive architecture diagrams run locally in the browser. No API key, database, paid service or contact backend is required. Contact uses email links and clipboard copying.
 
-  <p>
-     A personal portfolio website inspired by the design quality of Awwwards.
-  </p>
+## Local development
 
-![Next.js](https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-purple?style=for-the-badge&logo=framer)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
+Use Node.js **24.x** and npm. On Windows PowerShell, use `npm.cmd` if script execution policy blocks `npm`.
 
-  <p>
-    <a href="#demo">Demo</a> •
-    <a href="#about">About</a> •
-    <a href="#features">Features</a> •
-    <a href="#tech">Tech</a> •
-    <a href="#setup">Setup</a> •
-    <a href="#license">License</a>
-  </p>
+```sh
+npm ci
+npm run dev
+```
 
-  <br />
-  <br />
-</div>
+Open http://localhost:3000. Validation and production preview:
 
-## <a id="demo"></a> 📷 Demo
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-- [https://kintarowwwards.vercel.app](https://kintarowwwards.vercel.app)
+Fonts are downloaded by `next/font` during the build and self-hosted in production; the build needs network access to Google Fonts. Screenshot originals and internship reports are not required to build.
 
-## <a id="about"></a> 📋 About
+## Configuration and content
 
-**Kintarowwwards** is an open-source, highly interactive personal portfolio template inspired by top-tier Awwwards-winning websites. It features smooth scrolling, physics-based micro-interactions, dynamic theme switching, and a fully multilingual system designed to deliver a premium user experience. Every detail is crafted to leave a lasting impression while maintaining high performance and clean code standards.
+- `contents/profile.ts`: professional links, email, CV and portrait.
+- `contents/projects/`: three project case studies.
+- `contents/journey.ts`, `contents/toolkit.ts`, `contents/contact.ts`: personalized section data.
+- `contents/en.json`, `contents/tr.json`, `dictionaries/`: localized copy.
+- `public/`: intentionally public assets, including the downloadable CV and sanitized demonstration screenshots. Everything here is publicly accessible after deployment.
 
-## <a id="features"></a> ✨ Features
+Optional environment variable: `SITE_URL`, the confirmed HTTPS production origin with no path, query or fragment. Copy `.env.example` to `.env.local` for local configuration. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` can provide the origin automatically. No guessed domain is included. Without an origin, pages still work; absolute canonical/share-image URLs and sitemap entries are omitted. Configure the origin and rebuild once the production URL is confirmed. Do not add secrets to source or public assets.
 
-- **Advanced Animations**: Fluid transitions and micro-interactions with Framer Motion and Motion libraries.
-- **Physics-Based Components**: Dynamic and physics-compliant UI elements like "Hanging Profile" that respond to mouse movements.
-- **Smooth Scroll**: A modern and high-quality scrolling experience with Lenis integration.
-- **Dynamic Theme Support**: Optimized Dark and Light mode transitions with next-themes.
-- **Multi-language Support**: Extensible language options for global users.
-- **Responsive Design**: A mobile-first interface that looks perfect on all devices.
+## Vercel deployment (when approved)
 
-## <a id="tech"></a> 🛠️ Tech
+Import the intended personal GitHub repository into Vercel. Choose **Next.js**, repository root, **Node 24.x**, install command `npm ci`, build command `npm run build`, and default output settings. Use the Hobby plan subject to its usage limits and eligibility. No custom rewrites or output-directory override is needed. Check `/`, `/en`, `/tr`, route refreshes, CV, project dialogs, `/robots.txt` and `/sitemap.xml` after deployment.
 
-- `Next.js`: app framework and routing
-- `TypeScript`: type safe code
-- `Tailwind CSS`: styling
-- `Framer Motion`: animations and transitions
-- `Shadcn/UI`: ready-made interface components
-- `Lucide React`: icons
-- `Lenis`: smooth scrolling
-- `next-themes`: dark and light theme switching
+The current Git remote may still refer to the template repository: run `git remote -v`, then set `origin` to your own actual repository URL before pushing. This documentation does not create a repository or authorize a push/deployment.
 
-## <a id="setup"></a> 🚀 Setup
+`artifacts/`, caches, local environment files and private source folders are ignored. Files already tracked or present in Git history remain visible despite ignore rules. Keep reports and private originals outside `public/` and review staged files before publishing. Preparation scripts under `scripts/` are local tooling; some refer to original workstation asset paths and are excluded from Vercel uploads.
 
-### Requirements
+## Attribution
 
-- **Node.js**
-
-### Step-by-Step Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/xkintaro/kintarowwwards.git
-   cd kintarowwwards
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-Open the app at [http://localhost:3000](http://localhost:3000).
-
-## <a id="license"></a> 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-#
-
-<p align="center">
-  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
-</p>
+Adapted from [Kintarowwwards](https://github.com/xkintaro/kintarowwwards) by Mustafa TAŞAL (kintaro). The original MIT [LICENSE](LICENSE) and copyright notice are preserved. Public template attribution is available through `public/template-license.txt`. Locally preserved shadcn utilities retain their MIT notice in `public/shadcn-license.txt`. Other bundled toolkit assets retain their accompanying license files.

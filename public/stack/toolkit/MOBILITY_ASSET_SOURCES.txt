@@ -1,0 +1,15 @@
+﻿Additional mobility technology assets
+
+Google Maps, Stripe and Spring Security: Simple Icons (CC0), exact upstream SVG geometry retained, root fill set to the corresponding brand color.
+https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/googlemaps.svg
+https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/stripe.svg
+https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/springsecurity.svg
+License: SIMPLE-ICONS-LICENSE.txt in this directory.
+
+Sass: Devicon (MIT), original colored SVG.
+https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg
+License: DEVICON-LICENSE.txt in this directory.
+
+Underlying trademarks remain with their owners. These icons identify documented technologies; no affiliation or endorsement is implied. Existing toolkit assets are reused unchanged. BERT is represented by a Lucide brain/model concept icon; no Hugging Face framework use or official BERT brand mark is inferred.
+
+Exact acquired asset hashes: artifacts/speedygo-refinement/logo-sources.json.
