@@ -2,7 +2,8 @@ artifacts/
 .npm-cache/
 private/
 originals/
-scripts/
+/scripts/*
+!/scripts/build-translations.cjs
 readme-assets/
 .git/
 *.log
