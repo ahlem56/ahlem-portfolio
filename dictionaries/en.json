@@ -7,7 +7,7 @@
         "about": "About",
         "stack": "Stack",
         "projects": "Projects",
-        "roadmap": "Roadmap",
+        "roadmap": "My Journey",
         "contact": "Contact"
     },
     "title": {
@@ -43,5 +43,12 @@
         "title": "Page Not Found",
         "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
         "goHome": "Back to Home"
+    },
+    "cvDownload": {
+        "label": "Download CV",
+        "heading": "SELECT YOUR PREFERRED LANGUAGE",
+        "english": "English version",
+        "french": "French version",
+        "format": "Curriculum Vitae · PDF"
     }
 }

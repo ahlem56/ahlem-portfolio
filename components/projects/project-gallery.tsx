@@ -1,4 +1,8 @@
 "use client";
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
@@ -41,17 +45,17 @@ export function ProjectGallery({ images }: { images: ProjectScreenshot[] }) {
         if (element) returnPosition.current = { element, top: element.scrollTop, left: element.scrollLeft };
         setEnlarged(true); setZoomed(false);
     };
-    const media = (large = false) => image.src ? <Image src={image.src} alt={image.title} width={image.width} height={image.height} draggable={false}
-        unoptimized={large} sizes={large ? undefined : extended ? "(max-width: 700px) 85vw, 650px" : "(max-width: 700px) 85vw, 1000px"} className={styles.screenshot} /> :
-        <div className={styles.unavailable}><strong>{image.title}</strong><p>{image.availabilityNote || "Preview unavailable."}</p></div>;
+    const media = (large = false) => image.src ? <LocalizedProps><Image src={image.src} alt={image.title} width={image.width} height={image.height} draggable={false}
+        unoptimized={large} sizes={large ? undefined : extended ? "(max-width: 700px) 85vw, 650px" : "(max-width: 700px) 85vw, 1000px"} className={styles.screenshot} /></LocalizedProps> :
+        <div className={styles.unavailable}><strong><L>{image.title}</L></strong><p><L>{image.availabilityNote || "Preview unavailable."}</L></p></div>;
     return <>
         <div ref={root} className={styles.gallery} data-project-gallery onKeyDown={keyboard}>
             <div className={styles.toolbar}>
-                <span className={shared.kicker}>Application walkthrough</span>
+                <span className={shared.kicker}><L>Application walkthrough</L></span>
                 <div className={styles.actions}>
-                    <span aria-live="polite" data-gallery-counter>{String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
-                    <button type="button" aria-label="Previous screenshot" onClick={() => navigate(-1)}><ArrowLeft size={17} /></button>
-                    <button type="button" aria-label="Next screenshot" onClick={() => navigate(1)}><ArrowRight size={17} /></button>
+                    <span aria-live="polite" data-gallery-counter><L>{String(index + 1).padStart(2, "0")}</L> / <L>{String(images.length).padStart(2, "0")}</L></span>
+                    <LocalizedProps><button type="button" aria-label="Previous screenshot" onClick={() => navigate(-1)}><ArrowLeft size={17} /></button></LocalizedProps>
+                    <LocalizedProps><button type="button" aria-label="Next screenshot" onClick={() => navigate(1)}><ArrowRight size={17} /></button></LocalizedProps>
                 </div>
             </div>
             <motion.div className={styles.adaptiveFrame} animate={{ height: height || "auto" }} transition={{ duration: reduced ? 0 : .38, ease: [.22, 1, .36, 1] }}>
@@ -64,22 +68,22 @@ export function ProjectGallery({ images }: { images: ProjectScreenshot[] }) {
                                 const dx = event.changedTouches[0].clientX - touch.current.x, dy = event.changedTouches[0].clientY - touch.current.y;
                                 if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) navigate(dx < 0 ? 1 : -1);
                             }}>
-                            {image.src ? <button type="button" className={styles.enlargeImage} onClick={openViewer} aria-label={`Enlarge ${image.title}`}>{media()}<span className={styles.enlargeHint}><Expand size={13} />Inspect interface</span></button> : media()}
+                            {image.src ? <LocalizedProps><button type="button" className={styles.enlargeImage} onClick={openViewer} aria-label={`Enlarge ${image.title}`}><L>{media()}</L><span className={styles.enlargeHint}><Expand size={13} /><L>Inspect interface</L></span></button></LocalizedProps> : media()}
                         </div>
                         <figcaption className={styles.caption}>
-                            <span className={styles.imageNumber}>{String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
-                            <h4>{image.title}</h4><p>{image.description}</p>
-                            <button type="button" className={styles.textButton} disabled={!image.src} onClick={openViewer} aria-label="Enlarge screenshot"><Expand size={15} />View full resolution</button>
+                            <span className={styles.imageNumber}><L>{String(index + 1).padStart(2, "0")}</L> / <L>{String(images.length).padStart(2, "0")}</L></span>
+                            <h4><L>{image.title}</L></h4><p><L>{image.description}</L></p>
+                            <LocalizedProps><button type="button" className={styles.textButton} disabled={!image.src} onClick={openViewer} aria-label="Enlarge screenshot"><Expand size={15} /><L>View full resolution</L></button></LocalizedProps>
                         </figcaption>
                     </motion.figure>
                 </AnimatePresence>
             </motion.div>
-            <div ref={thumbnails} className={styles.thumbnails} aria-label="Choose screenshot" data-gallery-thumbnails data-lenis-prevent>
-                {images.map((item, i) => <button type="button" key={item.id} aria-label={`Screenshot ${i + 1}: ${item.title}`} aria-current={i === index ? "true" : undefined} onClick={() => select(i)}>
-                    <span className={styles.thumbnailImage}>{item.src && <Image src={item.src} alt="" fill sizes="110px" className={styles.thumbnailPreview} />}</span>
-                    <span className={styles.thumbnailLabel}>{String(i + 1).padStart(2, "0")}</span>
-                </button>)}
-            </div>
+            <LocalizedProps><div ref={thumbnails} className={styles.thumbnails} aria-label="Choose screenshot" data-gallery-thumbnails data-lenis-prevent>
+                {images.map((item, i) => <LocalizedProps key={item.id}><button type="button" key={item.id} aria-label={`Screenshot ${i + 1}: ${item.title}`} aria-current={i === index ? "true" : undefined} onClick={() => select(i)}>
+                    <span className={styles.thumbnailImage}>{item.src && <LocalizedProps><Image src={item.src} alt="" fill sizes="110px" className={styles.thumbnailPreview} /></LocalizedProps>}</span>
+                    <span className={styles.thumbnailLabel}><L>{String(i + 1).padStart(2, "0")}</L></span>
+                </button></LocalizedProps>)}
+            </div></LocalizedProps>
         </div>
         <Dialog open={enlarged} onOpenChange={setEnlarged}>
             <DialogContent className={`${shared.lightbox} ${styles.viewer}`} onKeyDown={keyboard}
@@ -89,12 +93,12 @@ export function ProjectGallery({ images }: { images: ProjectScreenshot[] }) {
                     const saved = returnPosition.current;
                     if (saved) requestAnimationFrame(() => saved.element.scrollTo({ top: saved.top, left: saved.left, behavior: "instant" }));
                 }}>
-                <DialogHeader className="sr-only"><DialogTitle>{image.title}</DialogTitle><DialogDescription>{image.description}</DialogDescription></DialogHeader>
+                <DialogHeader className="sr-only"><DialogTitle><L>{image.title}</L></DialogTitle><DialogDescription><L>{image.description}</L></DialogDescription></DialogHeader>
                 <div className={styles.viewerToolbar}>
-                    <span>{String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
-                    <button type="button" onClick={() => navigate(-1)} aria-label="Previous enlarged screenshot"><ArrowLeft size={18} /></button>
-                    <button type="button" onClick={() => navigate(1)} aria-label="Next enlarged screenshot"><ArrowRight size={18} /></button>
-                    <button type="button" disabled={!image.src} onClick={() => { setZoomed(value => !value); viewer.current?.scrollTo(0, 0); }} aria-label={zoomed ? "Fit image" : "Zoom image"}>{zoomed ? <ZoomOut size={18} /> : <ZoomIn size={18} />}</button>
+                    <span><L>{String(index + 1).padStart(2, "0")}</L> / <L>{String(images.length).padStart(2, "0")}</L></span>
+                    <LocalizedProps><button type="button" onClick={() => navigate(-1)} aria-label="Previous enlarged screenshot"><ArrowLeft size={18} /></button></LocalizedProps>
+                    <LocalizedProps><button type="button" onClick={() => navigate(1)} aria-label="Next enlarged screenshot"><ArrowRight size={18} /></button></LocalizedProps>
+                    <LocalizedProps><button type="button" disabled={!image.src} onClick={() => { setZoomed(value => !value); viewer.current?.scrollTo(0, 0); }} aria-label={zoomed ? "Fit image" : "Zoom image"}>{zoomed ? <ZoomOut size={18} /> : <ZoomIn size={18} />}</button></LocalizedProps>
                 </div>
                 <div ref={viewer} className={styles.viewerScroll} data-zoomed={zoomed} data-lenis-prevent
                     onPointerDown={event => {
@@ -104,9 +108,9 @@ export function ProjectGallery({ images }: { images: ProjectScreenshot[] }) {
                         event.currentTarget.dataset.dragging = "true";
                     }} onPointerMove={event => { if (drag.current) { event.currentTarget.scrollLeft = drag.current.left + drag.current.x - event.clientX; event.currentTarget.scrollTop = drag.current.top + drag.current.y - event.clientY; } }}
                     onPointerUp={event => { drag.current = null; delete event.currentTarget.dataset.dragging; }} onLostPointerCapture={event => { drag.current = null; delete event.currentTarget.dataset.dragging; }}>
-                    <div className={styles.viewerCanvas} style={zoomed ? { width: Math.max(image.width, 1400) } : undefined}>{media(true)}</div>
+                    <div className={styles.viewerCanvas} style={zoomed ? { width: Math.max(image.width, 1400) } : undefined}><L>{media(true)}</L></div>
                 </div>
-                <p className={styles.viewerCaption}>{image.title}<span>{zoomed ? "Drag to pan · Scroll to explore" : "Zoom to inspect the interface"}</span></p>
+                <p className={styles.viewerCaption}><L>{image.title}</L><span><L>{zoomed ? "Drag to pan · Scroll to explore" : "Zoom to inspect the interface"}</L></span></p>
             </DialogContent>
         </Dialog>
     </>;

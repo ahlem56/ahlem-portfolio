@@ -1,3 +1,6 @@
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
 import Image from "next/image";
 import { Network, Workflow, FileSearch, Layers3, MessagesSquare, FileText, ShieldCheck, Boxes, UserCheck, FileCheck2, Files, ScanText, Scissors, ListFilter, Search, MessageSquarePlus, BrainCircuit, BookOpenCheck, Database } from "lucide-react";
 
@@ -20,6 +23,6 @@ const concepts: Record<string, typeof Network> = { "Business rules": FileCheck2,
 export function TechnologyMarks({ names, className }: { names: string[]; className?: string }) {
     return <span className={className}>{names.map(name => {
         const Icon = concepts[name] || Network;
-        return <span key={name} title={name}>{marks[name] ? <Image src={marks[name]} alt="" width={18} height={18} unoptimized /> : <Icon size={17} strokeWidth={1.4} aria-hidden="true" />}<span>{name}</span></span>;
+        return <LocalizedProps key={name}><span key={name} title={name}>{marks[name] ? <LocalizedProps><Image src={marks[name]} alt="" width={18} height={18} unoptimized /></LocalizedProps> : <Icon size={17} strokeWidth={1.4} aria-hidden="true" />}<span><L>{name}</L></span></span></LocalizedProps>;
     })}</span>;
 }

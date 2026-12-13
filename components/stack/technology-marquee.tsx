@@ -1,4 +1,8 @@
 "use client";
+
+import { L } from "@/components/ui/localized";
+
+
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import type { ToolkitCategory } from "@/types/toolkit";
@@ -62,7 +66,7 @@ export function TechnologyMarquee({ category, index, paused }: { category: Toolk
     return <motion.div className={styles.row} data-toolkit-row={category.id}
         initial={reduced ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: .1 }} transition={{ duration: .55, delay: index * .055 }}>
-        <h3 id={`toolkit-${category.id}`} className={styles.category}><span>0{index + 1}</span>{category.name}</h3>
+        <h3 id={`toolkit-${category.id}`} className={styles.category}><span>0<L>{index + 1}</L></span><L>{category.name}</L></h3>
         <div ref={viewport} className={styles.viewport} aria-labelledby={`toolkit-${category.id}`} data-lenis-prevent
             onPointerEnter={event => { if (event.pointerType !== "touch") setHovered(true); }} onPointerLeave={() => setHovered(false)}
             onPointerDown={event => { if (event.pointerType === "touch") enterInspection(); }}

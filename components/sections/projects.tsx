@@ -1,5 +1,9 @@
 "use client";
 
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
+
 import { motion, useTransform, useScroll, useSpring } from "framer-motion";
 import React, { useRef, useState, useEffect, useMemo } from "react";
 import Image from "next/image";
@@ -7,6 +11,7 @@ import { useLanguage } from "@/providers/language-provider";
 import { useMediaQuery, BREAKPOINTS } from "@/hooks/use-media-query";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { ProjectModal } from "@/components/modals/project-modal";
+import { localizeTree } from "@/lib/localize";
 import type { ProjectItem } from "@/types/project";
 import { pwcProject } from "@/contents/projects/pwc";
 import { smartcruitProject } from "@/contents/projects/smartcruit";
@@ -15,8 +20,8 @@ import styles from "@/components/projects/project-case-study.module.css";
 import preview from "@/components/projects/project-preview.module.css";
 
 export default function Projects() {
-    const { content, dict } = useLanguage();
-    const projects = useMemo(() => content.projects.map((project, index) => index === 0 ? pwcProject : index === 1 ? smartcruitProject : index === 2 ? speedygoProject : project), [content.projects]);
+    const { content, dict, t } = useLanguage();
+    const projects: ProjectItem[] = useMemo(() => localizeTree(content.projects.map((project, index) => index === 0 ? pwcProject : index === 1 ? smartcruitProject : index === 2 ? speedygoProject : project),t), [content.projects,t]);
 
     const isDesktop = useMediaQuery(BREAKPOINTS.xl);
 
@@ -26,6 +31,12 @@ export default function Projects() {
     const [measurements, setMeasurements] = useState({ scrollRange: 0, dynamicHeight: "auto" });
     const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    useEffect(() => {
+      let frame=0;let cancelled=false;
+      try { const saved=JSON.parse(sessionStorage.getItem('locale-transition')||'null');if(saved?.project){const project=projects.find(p=>p.slug===saved.project);if(project){frame=requestAnimationFrame(()=>{if(cancelled)return;setSelectedProject(project);setIsModalOpen(true);});}} }catch{}
+      return ()=>{cancelled=true;cancelAnimationFrame(frame);};
+    },[projects]);
 
     useEffect(() => {
         if (!isDesktop) {
@@ -106,16 +117,16 @@ export default function Projects() {
                             </BlurReveal>
 
                             <BlurReveal>
-                                <h2 className="title">
+                                <h2 className="title"><L>
                                     PROJECTS
-                                </h2>
+                                </L></h2>
                             </BlurReveal>
 
                             <BlurReveal>
                                 <p className="mt-4 text-muted-foreground text-lg">
-                                    <span className="block text-[10px] tracking-[.2em] uppercase text-[#b6c9a4] mb-3">Selected work</span>
+                                    <span className="block text-[10px] tracking-[.2em] uppercase text-[#b6c9a4] mb-3"><L>Selected work</L></span><L>
                                     Intelligence in practice.
-                                </p>
+                                </L></p>
                             </BlurReveal>
                         </div>
                         <div className="flex flex-col w-full max-w-full px-container gap-container">
@@ -145,23 +156,23 @@ export default function Projects() {
                                 </BlurReveal>
 
                                 <BlurReveal>
-                                    <h2 className="title">
+                                    <h2 className="title"><L>
                                         PROJECTS
-                                    </h2>
+                                    </L></h2>
                                 </BlurReveal>
 
                                 <BlurReveal>
                                     <p className="mt-4 text-5xl font-light leading-tight">
-                                        <span className="block text-[10px] tracking-[.2em] uppercase text-[#b6c9a4] mb-5">Selected work</span>
+                                        <span className="block text-[10px] tracking-[.2em] uppercase text-[#b6c9a4] mb-5"><L>Selected work</L></span><L>
                                         Intelligence in practice.
-                                    </p>
+                                    </L></p>
                                 </BlurReveal>
 
                                 <BlurReveal>
                                     <div className="mt-12 flex items-center gap-4">
                                         <div className="h-px w-24 bg-border" />
                                         <span className="text-sm font-mono text-foreground/40 uppercase">
-                                            {dict.projectsScrollText}
+                                            <L>{dict.projectsScrollText}</L>
                                         </span>
                                     </div>
                                 </BlurReveal>
@@ -180,7 +191,7 @@ export default function Projects() {
 
                         <div className="w-[40vw] h-[70vh] shrink-0 flex flex-col justify-center items-center">
                             <h3 className="text-[10vw] font-black tracking-tighter text-border uppercase">
-                                {dict.projectsEndText}
+                                <L>{dict.projectsEndText}</L>
                             </h3>
                         </div>
                     </motion.div>
@@ -190,7 +201,7 @@ export default function Projects() {
             <ProjectModal
                 open={isModalOpen}
                 onOpenChange={setIsModalOpen}
-                project={selectedProject}
+                project={selectedProject ? localizeTree(selectedProject,t) : null}
             />
         </section>
     );
@@ -205,49 +216,49 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
             >
                 <div className="relative w-full h-full overflow-hidden bg-muted border border-border/50 transition-all duration-700 ease-out group-hover:border-foreground/20 group-focus-within:border-foreground/20">
                     {project.caseStudy ? <div className={styles.featuredPreview} data-featured-project>
-                        <div className={styles.featuredMeta}><span>{project.number} / {project.company}</span><span>{project.year}</span></div>
-                        <div className={styles.featuredImage}><Image src={project.image} alt={`${project.title} — login interface`} fill sizes="(max-width: 1280px) 90vw, 45vw" className={`object-contain ${preview.cover}`} /></div>
-                        <div><span className={styles.featuredCategory}>{project.category}</span><h3 className={`${styles.featuredTitle} ${preview.title}`}>{project.title}</h3></div>
+                        <div className={styles.featuredMeta}><span><L>{project.number}</L> / <L>{project.company}</L></span><span><L>{project.year}</L></span></div>
+                        <div className={styles.featuredImage}><LocalizedProps><Image src={project.image} alt={`${project.title} — login interface`} fill sizes="(max-width: 1280px) 90vw, 45vw" className={`object-contain ${preview.cover}`} /></LocalizedProps></div>
+                        <div><span className={styles.featuredCategory}><L>{project.category}</L></span><h3 className={`${styles.featuredTitle} ${preview.title}`}><L>{project.title}</L></h3></div>
                     </div> : <>
                     <div className="absolute inset-0 z-0">
-                        <Image
+                        <LocalizedProps><Image
                             src={project.image}
                             alt={project.title}
                             fill
                             sizes="(max-width: 1280px) 100vw, 45vw"
                             loading="lazy"
                             className={`object-cover ${preview.cover}`}
-                        />
+                        /></LocalizedProps>
                         <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
                     </div>
                     <div className="absolute inset-0 z-10 flex flex-col justify-between p-6 xl:p-12">
                         <div className="flex justify-between items-start">
                             <div className="overflow-hidden">
                                 <span className="block text-xs xl:text-sm font-mono tracking-widest text-muted-foreground uppercase transform translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-500 delay-100">
-                                    {project.category}
+                                    <L>{project.category}</L>
                                 </span>
                             </div>
                             <div className="overflow-hidden">
                                 <span className="block text-xs xl:text-sm font-mono text-muted-foreground transform translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-500 delay-200">
-                                    {project.year}
+                                    <L>{project.year}</L>
                                 </span>
                             </div>
                         </div>
 
                         <h3 className="absolute bottom-6 md:bottom-8 2xl:bottom-12 left-6 md:left-8 2xl:left-12 text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-black tracking-tighter uppercase text-foreground opacity-10 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 delay-100 pointer-events-none">
-                            {project.title}
+                            <L>{project.title}</L>
                         </h3>
                     </div>
                     </>}
 
                 </div>
-                <button
+                <LocalizedProps><button
                     type="button"
                     onClick={onClick}
                     aria-label={project.title}
                     aria-haspopup="dialog"
                     className="absolute inset-0 z-20 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                />
+                /></LocalizedProps>
             </div>
         </BlurReveal>
     );

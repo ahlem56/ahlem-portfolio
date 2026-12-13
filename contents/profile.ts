@@ -6,11 +6,11 @@ export const profile = {
   linkedin: "https://linkedin.com/in/ahlem-bouchahoua-a028a6298",
   email: "bouchahouaahlem@gmail.com",
   location: "Ariana, Tunisia",
-  country: { en: "Tunisia", tr: "Tunus" },
+  country: { en: "Tunisia", fr: "Tunisie" },
   availability: "Open to full-time opportunities",
   introduction: "I design and build intelligent software systems, combining generative AI, machine learning, and full-stack engineering to solve real-world problems.",
   philosophy: ["THINK", "DESIGN", "BUILD", "EVOLVE"],
   focus: ["Generative AI", "Multi-agent systems", "Full-stack engineering"],
   portrait: "/ahlem/portrait-blazer.webp",
-  cv: "/ahlem/CV_Ahlem_Bouchahoua_EN.pdf",
+  cv: { en: "/ahlem/Ahlem_Bouchahoua_CV_EN.pdf", fr: "/ahlem/Ahlem_Bouchahoua_CV_FR.pdf" },
 } as const;

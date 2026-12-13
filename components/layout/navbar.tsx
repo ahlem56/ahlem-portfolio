@@ -1,5 +1,11 @@
 "use client";
 
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
+import CvDownload from "@/components/widgets/cv-download";
+
+
 import { useEffect, useRef, useState, useId, type MouseEvent } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowUpRight, Github, Menu, X } from "lucide-react";
@@ -18,6 +24,7 @@ export default function Navbar() {
   const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const [floating, setFloating] = useState(false);
+  const [activeSection,setActiveSection]=useState("home");
   const floatingRef = useRef(false);
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -26,13 +33,17 @@ export default function Navbar() {
   const menu = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const links = [
+    { label: dict.nav.home, id: "home" },
     { label: dict.nav.about, id: "about" },
     { label: dict.nav.projects, id: "projects" },
+    { label: dict.nav.roadmap, id: "roadmap" },
     { label: dict.nav.contact, id: "contact" },
   ];
 
   useMotionValueEvent(scrollY, "change", value => {
     const next = value > window.innerHeight * 0.6;
+    const current=["home","about","projects","roadmap","contact"].filter(id=>{const section=document.getElementById(id);return section&&section.getBoundingClientRect().top<=Math.max(120,window.innerHeight*.25);}).pop()||"home";
+    setActiveSection(current);
     if (floatingRef.current !== next) { floatingRef.current = next; setFloating(next); }
   });
   useEffect(() => {
@@ -90,42 +101,42 @@ export default function Navbar() {
   }
 
   return (
-    <motion.header ref={header} initial="hidden" animate={entrance}
+    <LocalizedProps><motion.header ref={header} initial="hidden" animate={entrance}
       variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { delay: HERO_ENTRANCE.details, duration: 0.65 } }, still: { opacity: 1, transition: { duration: 0 } } }}
       className="cinematic-nav" data-floating={floating} data-menu-open={open}
       role={open ? "dialog" : undefined} aria-modal={open || undefined} aria-label={open ? dict.nav.menuLabel : undefined}>
-      <nav className="cinematic-nav-inner" aria-label="Main navigation">
+      <LocalizedProps><nav className="cinematic-nav-inner" aria-label="Main navigation">
         <a className="nav-identity" href="#home" onClick={event => go(event, "home")}>
-          <span>{profile.name}</span><small>{profile.title}</small>
+          <span><L>{profile.name}</L></span><small><L>{profile.title}</L></small>
         </a>
-        <a className="nav-profile" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="@ahlem56 on GitHub (opens a new tab)">
-          <Github size={14} aria-hidden="true" /><span>@ahlem56</span><ArrowUpRight size={12} aria-hidden="true" />
-        </a>
+        <LocalizedProps><a className="nav-profile" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="@ahlem56 on GitHub (opens a new tab)">
+          <Github size={14} aria-hidden="true" /><span><L>@ahlem56</L></span><ArrowUpRight size={12} aria-hidden="true" />
+        </a></LocalizedProps>
         <div className="nav-desktop-links">
-          {links.map(link => <a key={link.id} href={`#${link.id}`} onClick={event => go(event, link.id)}>{link.label}</a>)}
-          <a className="nav-cv" href={profile.cv} download>CV <ArrowUpRight size={13} aria-hidden="true" /></a>
+          {links.map(link => <a key={link.id} aria-current={activeSection===link.id?"location":undefined} href={`#${link.id}`} onClick={event => go(event, link.id)}><L>{link.label}</L></a>)}
+          <CvDownload className="nav-cv" compact /><LanguageSwitcher />
         </div>
-        <div className="nav-end">
-          <span className="nav-availability"><i aria-hidden="true" />Open to work <span className="nav-location">&middot; Based in Tunisia</span></span>
-          <button ref={menuButton} type="button" className="nav-menu-toggle" onClick={() => { restoreFocus.current = true; setOpen(value => !value); }}
+        <div className="nav-end"><span className="nav-language"><LanguageSwitcher/></span>
+          <span className="nav-availability"><i aria-hidden="true" /><L>Open to work </L><span className="nav-location"><L>&middot; Based in Tunisia</L></span></span>
+          <LocalizedProps><button ref={menuButton} type="button" className="nav-menu-toggle" onClick={() => { restoreFocus.current = true; setOpen(value => !value); }}
             aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu} aria-expanded={open} aria-controls={open ? menuId : undefined}>
             {open ? <X size={19} /> : <Menu size={19} />}
-          </button>
+          </button></LocalizedProps>
         </div>
-      </nav>
+      </nav></LocalizedProps>
       <AnimatePresence>
         {open && <motion.div ref={menu} id={menuId} className="cinematic-menu"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}>
-          <p className="menu-label">Ahlem Bouchahoua / Portfolio</p>
-          {links.map((link, index) => <a key={link.id} href={`#${link.id}`} onClick={event => go(event, link.id)}>
-            <small>0{index + 1}</small>{link.label}<ArrowUpRight size={25} aria-hidden="true" />
+          <p className="menu-label"><L>Ahlem Bouchahoua / Portfolio</L></p>
+          {links.map((link, index) => <a key={link.id} aria-current={activeSection===link.id?"location":undefined} href={`#${link.id}`} onClick={event => go(event, link.id)}>
+            <small>0<L>{index + 1}</L></small><L>{link.label}</L><ArrowUpRight size={25} aria-hidden="true" />
           </a>)}
           <div className="menu-footer">
-            <a className="nav-cv" href={profile.cv} download>Download CV <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <CvDownload className="nav-cv" />
             <LanguageSwitcher />
           </div>
         </motion.div>}
       </AnimatePresence>
-    </motion.header>
+    </motion.header></LocalizedProps>
   );
 }

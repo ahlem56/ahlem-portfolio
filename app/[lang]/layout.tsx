@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
-import { getSiteUrl, siteTitle, siteDescription } from "@/lib/site";
 import { Inter, Syne } from "next/font/google";
 import "../globals.css";
+import { getSiteUrl } from "@/lib/site";
+
+
 import SmoothScroll from "@/providers/smooth-scroll-provider";
 import { HeroMotionProvider } from "@/providers/hero-motion-provider";
-import { ThemeProvider } from "@/providers/theme-provider";
+
 import { LanguageProvider } from "@/providers/language-provider";
 import { CustomCursor } from "@/components/layout/custom-cursor";
 import Navbar from "@/components/layout/navbar";
 import { isValidLocale } from "@/lib/i18n";
-import { notFound } from "next/navigation";
+import frenchTranslations from "@/contents/fr-interface-translations.json";
+import { localizedMetadata } from "@/lib/site";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getDictionary, getContents, getSharedData } from "@/lib/loaders";
 
-const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
+  if (lang === "tr") permanentRedirect("/fr");
   const base = getSiteUrl();
+  const { title, description } = localizedMetadata(lang);
   return {
-    title: siteTitle, description: siteDescription,
-    ...(base ? { metadataBase: base, alternates: { canonical: '/' + lang, languages: { en: '/en', tr: '/tr', 'x-default': '/en' } } } : {}),
+    title, description,
+    ...(base ? { metadataBase: base, alternates: { canonical: '/' + lang, languages: { en: '/en', fr: '/fr', 'x-default': '/en' } } } : {}),
     icons: {
       icon: [
         { url: '/favicon.ico?v=ab2', sizes: '16x16 32x32 48x48' },
@@ -29,13 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ],
       apple: [{ url: '/apple-icon.png?v=ab2', sizes: '180x180', type: 'image/png' }],
     },
-    openGraph: { title: siteTitle, description: siteDescription, type: 'website', locale: lang === 'tr' ? 'tr_TR' : 'en_US', alternateLocale: lang === 'tr' ? 'en_US' : 'tr_TR', siteName: 'Ahlem Bouchahoua', ...(base ? { url: '/' + lang, images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: siteTitle }] } : {}) },
-    twitter: { card: 'summary_large_image', title: siteTitle, description: siteDescription, ...(base ? { images: ['/social-preview.png'] } : {}) },
+    openGraph: { title, description, type: 'website', locale: lang === 'fr' ? 'fr_FR' : 'en_US', alternateLocale: lang === 'fr' ? 'en_US' : 'fr_FR', siteName: 'Ahlem Bouchahoua', ...(base ? { url: '/' + lang, images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: title }] } : {}) },
+    twitter: { card: 'summary_large_image', title, description, ...(base ? { images: ['/social-preview.png'] } : {}) },
   };
 }
 
 export function generateStaticParams() {
-  return [{ lang: 'en' }, { lang: 'tr' }];
+  return [{ lang: 'en' }, { lang: 'fr' }];
 }
 
 export default async function LangLayout({
@@ -47,6 +54,7 @@ export default async function LangLayout({
 }) {
   const { lang } = await params;
 
+  if (lang === "tr") permanentRedirect("/fr");
   if (!isValidLocale(lang)) {
     notFound();
   }
@@ -58,14 +66,9 @@ export default async function LangLayout({
   ]);
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body className={`${inter.variable} ${syne.variable} font-sans bg-background text-foreground antialiased`}>
-        <LanguageProvider lang={lang} dictionary={dictionary} contents={contents} shared={shared}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem={false}
-          >
+        <LanguageProvider lang={lang} dictionary={dictionary} contents={contents} shared={shared} translations={lang === "fr" ? frenchTranslations : {}}>
             <CustomCursor />
             <SmoothScroll>
               <HeroMotionProvider>
@@ -73,9 +76,9 @@ export default async function LangLayout({
                 {children}
               </HeroMotionProvider>
             </SmoothScroll>
-          </ThemeProvider>
+
         </LanguageProvider>
-      </body>
+        </body>
     </html>
   );
 }

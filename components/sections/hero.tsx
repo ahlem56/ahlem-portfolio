@@ -1,12 +1,19 @@
-﻿"use client";
+"use client";
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
+import CvDownload from "@/components/widgets/cv-download";
+
 
 import { useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   motion, useMotionTemplate, useMotionValueEvent, useReducedMotion,
   useTransform, type MotionValue, type Variants,
 } from "framer-motion";
+import { useLanguage } from "@/providers/language-provider";
 import { profile } from "@/contents/profile";
 import { HERO_ENTRANCE as timing, useHeroEntrance } from "@/providers/hero-motion-provider";
 import { useSectionNavigation } from "@/hooks/use-section-navigation";
@@ -25,6 +32,7 @@ const portraitReveal: Variants = {
 };
 
 export default function Hero({ progress }: { progress: MotionValue<number> }) {
+  const { language } = useLanguage();
   const controls = useHeroEntrance();
   const section = useRef<HTMLElement>(null);
   const details = useRef<HTMLDivElement>(null);
@@ -52,33 +60,31 @@ export default function Hero({ progress }: { progress: MotionValue<number> }) {
   return (
     <motion.section ref={section} className="cinematic-hero" aria-labelledby="hero-title"
       initial="hidden" animate={controls}>
-      <a className="hero-skip" href="#about" onClick={event => navigate(event, "about")}>Skip introduction</a>
+      <a className="hero-skip" href="#about" onClick={event => navigate(event, "about")}><L>Skip introduction</L></a>
       <div className="hero-grain" aria-hidden="true" />
       <motion.div className="hero-wordmark" style={{ filter: headlineFilter, opacity: headlineOpacity, y: headlineY }}>
-        <motion.p className="hero-intro" variants={reveal(timing.introduction)}>
+        <motion.p className="hero-intro" variants={reveal(timing.introduction)}><L>
           Building intelligent systems that solve real-world problems.
-        </motion.p>
-        <motion.h1 id="hero-title" variants={reveal(timing.headline)}>
-          AI <span>&amp;</span> Software{" "}<br className="hero-title-break" />Engineer
-        </motion.h1>
+        </L></motion.p>
+        <motion.h1 id="hero-title" variants={reveal(timing.headline)}>{language === 'fr' ? <>Ingénieure <span>en IA</span><br className="hero-title-break" /> et génie logiciel</> : <>AI <span>&amp;</span> Software{" "}<br className="hero-title-break" />Engineer</>}</motion.h1>
       </motion.div>
       <motion.div className="hero-portrait" style={{ scale: portraitScale, filter: portraitFilter, opacity: portraitOpacity }}>
         <motion.div className="hero-portrait-entrance" variants={portraitReveal}>
-          <Image src={profile.portrait} alt="Ahlem Bouchahoua, AI and Software Engineer"
+          <LocalizedProps><Image src={profile.portrait} alt="Ahlem Bouchahoua, AI and Software Engineer"
             fill priority sizes="(max-width: 600px) 112vw, (max-width: 800px) 78vw, 640px"
-            className="hero-photo" />
+            className="hero-photo" /></LocalizedProps>
         </motion.div>
       </motion.div>
       <motion.div ref={details} className="hero-details" style={{ opacity: detailsOpacity }}>
         <motion.div className="hero-quick-links" variants={reveal(timing.details)}>
-          <a className="hero-work" href="#projects" onClick={event => navigate(event, "projects")}>
-            Explore my work <ArrowUpRight size={18} aria-hidden="true" />
+          <a className="hero-work" href="#projects" onClick={event => navigate(event, "projects")}><L>
+            Explore my work </L><ArrowUpRight size={18} aria-hidden="true" />
           </a>
-          <a className="hero-cv" href={profile.cv} download>Download CV <Download size={18} aria-hidden="true" /></a>
+          <CvDownload className="hero-cv" />
         </motion.div>
         <motion.div className="hero-footer" variants={reveal(timing.details)}>
-          <span>Portfolio <span aria-hidden="true">&copy;</span>2026</span>
-          <span>Artificial Intelligence <span aria-hidden="true">&middot;</span> Software Engineering</span>
+          <span><L>Portfolio </L><span aria-hidden="true"><L>&copy;</L></span>2026</span>
+          <span><L>Artificial Intelligence </L><span aria-hidden="true"><L>&middot;</L></span><L> Software Engineering</L></span>
         </motion.div>
       </motion.div>
     </motion.section>

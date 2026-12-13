@@ -1,5 +1,9 @@
 "use client";
 
+import { L } from "@/components/ui/localized";
+
+
+
 import { useEffect, useId, useRef } from "react";
 import { BrainCircuit } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
@@ -223,13 +227,13 @@ export function HangingProfile() {
       >
         <div className="about-badge-symbol" aria-hidden="true"><BrainCircuit size={34} strokeWidth={1.25} /></div>
         <div className="about-badge-copy">
-          <span className="about-badge-name">{card.name}</span>
-          <span className="about-badge-signature">{card.signature.map(line => <span key={line}>{line}</span>)}</span>
+          <span className="about-badge-name"><L>{card.name}</L></span>
+          <span className="about-badge-signature">{card.signature.map(line => <span key={line}><L>{line}</L></span>)}</span>
         </div>
 
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -mt-1 w-2.5 h-2.5 rounded-full border-2 border-foreground/20 bg-background" />
       </div>
-      <span id={helpId} className="sr-only">{card.instructions}</span>
+      <span id={helpId} className="sr-only"><L>{card.instructions}</L></span>
     </div>
   );
 }

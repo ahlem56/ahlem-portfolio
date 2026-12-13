@@ -1,0 +1,54 @@
+{
+    "nav": {
+        "menuLabel": "Menu de navigation",
+        "openMenu": "Ouvrir le menu",
+        "closeMenu": "Fermer le menu",
+        "home": "Accueil",
+        "about": "À propos",
+        "stack": "Compétences",
+        "projects": "Projets",
+        "roadmap": "Mon parcours",
+        "contact": "Contact"
+    },
+    "title": {
+        "about": "À propos",
+        "stack": "Compétences",
+        "projects": "Projets",
+        "roadmap": "Parcours",
+        "contact": "Contact"
+    },
+    "scrollDown": "Défiler",
+    "contactMe": "Me contacter",
+    "exploreProjects": "Découvrir les projets",
+    "readFullVersion": "Lire la suite",
+    "frontendStack": "Technologies frontend",
+    "backendStack": "Technologies backend",
+    "databaseStack": "Bases de données et ORM",
+    "toolsStack": "Outils et infrastructure",
+    "projectsIntro": "Une sélection d’*expérimentations*, de *produits* et de *créations numériques* façonnés avec **exigence**.",
+    "projectsScrollText": "Défiler pour découvrir",
+    "projectsEndText": "Fin",
+    "roadmapDescription": "Les expériences et les technologies qui ont façonné mon parcours en génie logiciel.",
+    "contactIntroText": "Donner vie à un nouveau projet ou faire évoluer un système existant.",
+    "sendEmail": "Envoyer un e-mail",
+    "directLine": "Contact direct",
+    "allRightsReserved": "Tous droits réservés.",
+    "contactModalDescription": "Envoyez-moi un message ; je vous répondrai dès que possible.",
+    "projectDetails": "Détails du projet",
+    "aboutProject": "À propos du projet",
+    "technologies": "Technologies",
+    "liveDemo": "Démonstration",
+    "sourceCode": "Code source",
+    "notFound": {
+        "title": "Page introuvable",
+        "description": "La page recherchée a été supprimée, renommée ou est temporairement indisponible.",
+        "goHome": "Retour à l’accueil"
+    },
+    "cvDownload": {
+        "label": "Télécharger mon CV",
+        "heading": "CHOISISSEZ LA LANGUE DU CV",
+        "english": "Version anglaise",
+        "french": "Version française",
+        "format": "Curriculum Vitae · PDF"
+    }
+}

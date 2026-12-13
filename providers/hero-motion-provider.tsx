@@ -11,7 +11,8 @@ export function HeroMotionProvider({ children }: { children: ReactNode }) {
   const controls = useAnimationControls();
   const reducedMotion = useReducedMotion();
   useEffect(() => {
-    void controls.start(reducedMotion ? "still" : "visible");
+    let switching = false; try { switching = sessionStorage.getItem("locale-switching") === "1"; sessionStorage.removeItem("locale-switching"); } catch {}
+    void controls.start(reducedMotion || switching ? "still" : "visible");
   }, [controls, reducedMotion]);
   return <EntranceContext.Provider value={controls}>{children}</EntranceContext.Provider>;
 }

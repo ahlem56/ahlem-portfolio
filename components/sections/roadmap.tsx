@@ -1,9 +1,13 @@
 "use client";
 
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
+
 import { useRef, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform, useInView } from "framer-motion";
-import { GraduationCap, Atom, Sigma, GitBranch, Workflow, Layers3, Code2, Database, BrainCircuit, ScanText, BookOpen, Cloud, Sparkles, University, ArrowDown, Check } from "lucide-react";
+import { GraduationCap, Atom, Sigma, GitBranch, Workflow, Layers3, Code2, Database, BrainCircuit, ScanText, BookOpen, Cloud, Sparkles, University, ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
@@ -49,7 +53,7 @@ export default function Roadmap() {
                 className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none flex items-center justify-center opacity-[0.02] z-0 overflow-hidden"
             >
                 <div className="text-[20vw] font-black tracking-tighter uppercase whitespace-nowrap">
-                    {copy.title}
+                    <L>{copy.title}</L>
                 </div>
             </motion.div>
 
@@ -64,7 +68,7 @@ export default function Roadmap() {
 
                     <JourneyReveal reduced={reduced}>
                         <h2 className="title">
-                            {copy.title}
+                            <L>{copy.title}</L>
                         </h2>
                     </JourneyReveal>
                 </div>
@@ -88,12 +92,12 @@ export default function Roadmap() {
                             />
                         ))}
                     </div>
-                    <div className={styles.ending}><ArrowDown size={18} strokeWidth={1.3} aria-hidden/><p>{copy.ending}</p></div>
+                    <div className={styles.ending}><ArrowDown size={18} strokeWidth={1.3} aria-hidden/><p><L>{copy.ending}</L></p></div>
                 </div>
                 <div className={styles.learning} data-journey-learning>
-                    <JourneyReveal reduced={reduced}><p className={styles.eyebrow}>{copy.learningLabel}</p><h3>{copy.learningHeading}</h3></JourneyReveal>
-                    <div className={styles.issuers}>{learningGroups.map(group => <JourneyReveal reduced={reduced} key={group.id}><article className={styles.issuer} data-learning-issuer={group.id}><header><Image src={group.logo} alt={`${group.issuer} logo`} width={42} height={32} unoptimized/><div><h4>{group.issuer}</h4><p>{group.id === "nvidia" ? copy.training : group.id === "aws" ? copy.foundation : copy.coursework}</p></div></header><ul>{group.qualifications.map(title => <li key={title}><Check size={13} strokeWidth={1.4} aria-hidden/><span>{title}</span><small>{copy.completed}</small></li>)}</ul></article></JourneyReveal>)}</div>
-                    <JourneyReveal reduced={reduced}><article className={styles.preparation} data-learning-in-progress><Image src="/stack/toolkit/aws.svg" alt="AWS logo" width={38} height={28} unoptimized/><div><p>{copy.currentLabel}</p><h4>AWS Certified Machine Learning Engineer – Associate</h4><span>{copy.preparation}</span></div></article></JourneyReveal>
+                    <JourneyReveal reduced={reduced}><p className={styles.eyebrow}><L>{copy.learningLabel}</L></p><h3><L>{copy.learningHeading}</L></h3></JourneyReveal>
+                    <div className={styles.issuers}>{learningGroups.map(group => <JourneyReveal reduced={reduced} key={group.id}><article className={styles.issuer} data-learning-issuer={group.id}><header><LocalizedProps><Image src={group.logo} alt={`${group.issuer} logo`} width={42} height={32} unoptimized/></LocalizedProps><div><h4><L>{group.issuer}</L></h4><p><L>{group.id === "nvidia" ? copy.training : group.id === "aws" ? copy.foundation : copy.coursework}</L></p></div></header><ul>{group.qualifications.map(({title,url}) => <li key={title}><Check size={13} strokeWidth={1.4} aria-hidden/><a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${title} — ${language === "fr" ? "Vérifier la certification (nouvel onglet)" : "View credential (opens a new tab)"}`}><span>{title}</span><ArrowUpRight size={13} aria-hidden/></a><small>{copy.completed}</small></li>)}</ul></article></JourneyReveal>)}</div>
+                    <JourneyReveal reduced={reduced}><article className={styles.preparation} data-learning-in-progress><LocalizedProps><Image src="/stack/toolkit/aws.svg" alt="AWS logo" width={38} height={28} unoptimized/></LocalizedProps><div><p><L>{copy.currentLabel}</L></p><h4><L>AWS Certified Machine Learning Engineer – Associate</L></h4><span><L>{copy.preparation}</L></span></div></article></JourneyReveal>
                 </div>
             </div>
         </section>
@@ -106,8 +110,8 @@ function JourneyReveal({ children, reduced }: { children: ReactNode; reduced: bo
 const competencyIcons: Record<string, typeof Atom> = { Science: Atom, Mathematics: Sigma, Physics: Atom, Logic: GitBranch, Algorithms: Workflow, "Problem Solving": GitBranch, "Software Engineering": Code2, "Object-Oriented Programming": Code2, Databases: Database, "Software Architecture": Layers3, "Machine Learning": BrainCircuit, NLP: ScanText, RAG: Database, "Generative AI": Sparkles, "Cloud Computing": Cloud, "Continuous Learning": BookOpen };
 function MilestoneHeader({ item, mirrored }: { item: RoadmapItem; mirrored: boolean }) {
     return <div className={cn(styles.yearHeader, mirrored && styles.mirrored)} data-milestone-header>
-        <h3 className={cn(styles.year, item.year.length > 5 && styles.yearRange, "text-4xl md:text-5xl lg:text-6xl tracking-tighter font-serif italic font-semibold text-foreground uppercase group-hover:text-primary transition-colors duration-500")}>{item.year}</h3>
-        {item.logo && <span className={styles.logoSurface}><Image src={item.logo} alt={`${item.organization} logo`} width={120} height={48} unoptimized/></span>}
+        <h3 className={cn(styles.year, item.year.length > 5 && styles.yearRange, "text-4xl md:text-5xl lg:text-6xl tracking-tighter font-serif italic font-semibold text-foreground uppercase group-hover:text-primary transition-colors duration-500")}><L>{item.year}</L></h3>
+        {item.logo && <span className={styles.logoSurface}><LocalizedProps><Image src={item.logo} alt={`${item.organization} logo`} width={120} height={48} unoptimized/></LocalizedProps></span>}
     </div>;
 }
 const TimelineNode = ({ item, isEven, reduced, achievementLabel }: { item: RoadmapItem; isEven: boolean; reduced: boolean; achievementLabel: string }) => {
@@ -140,20 +144,20 @@ const TimelineNode = ({ item, isEven, reduced, achievementLabel }: { item: Roadm
                             "text-[9px] font-mono tracking-widest text-muted-foreground uppercase flex mb-3 relative z-10",
                             isEven ? "md:justify-end" : "md:justify-start"
                         )}>
-                            {item.label}
+                            <L>{item.label}</L>
                         </span>
 
                         <div className={cn(styles.cardContent, "relative z-10")}>
                             <MilestoneHeader item={item} mirrored={isEven}/>
 
-                            <h4 className={styles.milestoneHeading}>{item.heading}</h4>
+                            <h4 className={styles.milestoneHeading}><L>{item.heading}</L></h4>
                             <div className={styles.information}>
-                            <div className={styles.organization}>{!item.logo && !item.availability && <span className={styles.institutionIcon}>{item.id === "01" ? <GraduationCap size={21} aria-hidden/> : <University size={21} aria-hidden/>}</span>}<p><strong>{item.organization.split(" — ")[0]}</strong>{item.organization.includes(" — ") && <span> — {item.organization.split(" — ").slice(1).join(" — ")}</span>}</p></div>
-                            {item.qualification && <p className={styles.qualification}>{item.qualification}</p>}
-                            {item.period && <p className={styles.period}>{item.period}</p>}
-                            {item.distinction && <p className={styles.distinction}>{item.distinction}</p>}
+                            <div className={styles.organization}>{!item.logo && !item.availability && <span className={styles.institutionIcon}>{item.id === "01" ? <GraduationCap size={21} aria-hidden/> : <University size={21} aria-hidden/>}</span>}<p><strong><L>{item.organization.split(" — ")[0]}</L></strong>{item.organization.includes(" — ") && <span> — <L>{item.organization.split(" — ").slice(1).join(" — ")}</L></span>}</p></div>
+                            {item.qualification && <p className={styles.qualification}><L>{item.qualification}</L></p>}
+                            {item.period && <p className={styles.period}><L>{item.period}</L></p>}
+                            {item.distinction && <p className={styles.distinction}><L>{item.distinction}</L></p>}
                             <p className={styles.description}>
-                                {item.description}
+                                <L>{item.description}</L>
                             </p>
 
                             <div className={cn(styles.tags, "flex flex-wrap gap-2")}>
@@ -162,12 +166,12 @@ const TimelineNode = ({ item, isEven, reduced, achievementLabel }: { item: Roadm
                                         key={tag.key}
                                         className={cn(styles.tag, "text-xs uppercase tracking-wider font-medium px-3 py-1 rounded-full border border-border/40 bg-background/50")}
                                     >
-                                        {tag.technology ? <ProjectTechnologyIcon name={tag.key} icon={tag.icon} size={15}/> : <Icon size={14} strokeWidth={1.4} aria-hidden/>}{tag.name}
+                                        {tag.technology ? <ProjectTechnologyIcon name={tag.key} icon={tag.icon} size={15}/> : <Icon size={14} strokeWidth={1.4} aria-hidden/>}<L>{tag.name}</L>
                                     </span>
                                 ); })}
                             </div>
-                            {item.achievement && <div className={styles.achievement} data-academic-achievement><p className={styles.eyebrow}>{achievementLabel}</p><div className={styles.achievementBody}><GraduationCap size={23} strokeWidth={1.4} aria-hidden/><div><h5>{item.achievement.qualification}</h5><p>{item.achievement.specialization} · {item.achievement.institution}</p><strong className={styles.honors}>{item.achievement.distinction}</strong></div></div></div>}
-                            {item.availability && <p className={styles.availability}><span aria-hidden/>{item.availability}</p>}
+                            {item.achievement && <div className={styles.achievement} data-academic-achievement><p className={styles.eyebrow}><L>{achievementLabel}</L></p><div className={styles.achievementBody}><GraduationCap size={23} strokeWidth={1.4} aria-hidden/><div><h5><L>{item.achievement.qualification}</L></h5><p><L>{item.achievement.specialization}</L> · <L>{item.achievement.institution}</L></p><strong className={styles.honors}><L>{item.achievement.distinction}</L></strong></div></div></div>}
+                            {item.availability && <p className={styles.availability}><span aria-hidden/><L>{item.availability}</L></p>}
                             </div>
                         </div>
 
@@ -175,7 +179,7 @@ const TimelineNode = ({ item, isEven, reduced, achievementLabel }: { item: Roadm
                             "absolute top-1/2 -translate-y-1/2 text-[10rem] font-black italic text-foreground/3 select-none pointer-events-none transition-all duration-700",
                             isEven ? "-left-12" : "-right-12 text-right"
                         )}>
-                            {item.year.length > 4 ? item.year.slice(0,4) : item.year}
+                            <L>{/^\d{4}/.test(item.year) ? item.year.slice(0,4) : item.year}</L>
                         </div>
 
                     </div>

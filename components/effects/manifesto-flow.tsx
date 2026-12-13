@@ -1,4 +1,8 @@
-﻿"use client";
+"use client";
+
+import { L } from "@/components/ui/localized";
+
+
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/providers/language-provider";
@@ -9,12 +13,12 @@ const Separator = ({ philosophy = false }: { philosophy?: boolean }) => (
 );
 
 export default function ManifestoFlow({ reverse = false, philosophy = false, engineering = false, values = false, opportunities = false }: { reverse?: boolean; philosophy?: boolean; engineering?: boolean; values?: boolean; opportunities?: boolean }) {
-  const { content } = useLanguage();
+  const { content, t } = useLanguage();
   const viewport = useRef<HTMLDivElement>(null);
   const cycle = useRef<HTMLDivElement>(null);
   const [loop, setLoop] = useState({ copies: 4, duration: 60 });
   const personalized = philosophy || engineering || values || opportunities;
-  const manifestoItems = opportunities ? ["NEW CHALLENGES", "NEW POSSIBILITIES"] : values ? ["CURIOSITY", "EXCELLENCE", "GROWTH"] : engineering ? ["CONCEPT", "ARCHITECTURE", "SOLUTION"] : philosophy ? profile.philosophy : content.manifesto;
+  const manifestoItems = (opportunities ? ["NEW CHALLENGES", "NEW POSSIBILITIES"] : values ? ["CURIOSITY", "EXCELLENCE", "GROWTH"] : engineering ? ["CONCEPT", "ARCHITECTURE", "SOLUTION"] : philosophy ? profile.philosophy : content.manifesto).map(t);
 
   useEffect(() => {
     if (!personalized || !viewport.current || !cycle.current) return;
@@ -56,7 +60,7 @@ export default function ManifestoFlow({ reverse = false, philosophy = false, eng
   const items = (key: string) => manifestoItems.map((item, index) => (
     <div key={`${key}-${index}`} className={`flex items-center gap-8 xl:gap-16${opportunities ? " motion-reduce:max-w-full" : ""}`}>
       <span className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase whitespace-nowrap ${personalized ? "text-[#8a927f]" : "text-foreground/25"}${opportunities ? " motion-reduce:min-w-0 motion-reduce:whitespace-normal" : ""}`}>
-        {item}
+        <L>{item}</L>
       </span>
       <Separator philosophy={personalized} />
     </div>
@@ -64,7 +68,7 @@ export default function ManifestoFlow({ reverse = false, philosophy = false, eng
 
   return (
     <div ref={viewport} className={`relative w-full overflow-hidden border-y border-border/50 py-10 select-none pointer-events-none bg-background/50 backdrop-blur-sm${personalized ? " philosophy-marquee" : ""}`}>
-      {personalized && <span className="sr-only">{manifestoItems.join(" \u2022 ")}</span>}
+      {personalized && <span className="sr-only"><L>{manifestoItems.join(" \u2022 ")}</L></span>}
       <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
       <div className="flex w-full overflow-hidden marquee-track pointer-events-auto" aria-hidden={personalized || undefined}>
@@ -74,7 +78,7 @@ export default function ManifestoFlow({ reverse = false, philosophy = false, eng
             {personalized ? Array.from({ length: loop.copies }, (_, index) => (
               <div key={index} ref={track === 0 && index === 0 ? cycle : undefined}
                 className="philosophy-marquee-cycle flex shrink-0 items-center gap-8 pr-8 xl:gap-16 xl:pr-16">
-                {items(`${track}-${index}`)}
+                <L>{items(`${track}-${index}`)}</L>
               </div>
             )) : items(String(track))}
           </div>

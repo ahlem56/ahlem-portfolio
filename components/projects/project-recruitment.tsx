@@ -1,4 +1,8 @@
 "use client";
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
 import { useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { UserRound, BriefcaseBusiness, ShieldCheck, Files, FileSearch, Boxes, Trees, ListChecks, GraduationCap, UsersRound } from "lucide-react";
@@ -15,14 +19,14 @@ export function ProjectPerspectives({ perspectives }: { perspectives: ProjectPer
     const icons = [UserRound, BriefcaseBusiness, ShieldCheck];
     const current = perspectives[selected];
     return <div data-project-perspectives>
-        <div className={styles.roleButtons} aria-label="Explore user perspectives">{perspectives.map((perspective, index) => {
+        <LocalizedProps><div className={styles.roleButtons} aria-label="Explore user perspectives">{perspectives.map((perspective, index) => {
             const Icon = icons[index] || UserRound;
-            return <button type="button" key={perspective.name} aria-pressed={selected === index} onClick={() => setSelected(index)}><Icon size={21} strokeWidth={1.4} /><span><small>0{index + 1}</small>{perspective.name}</span></button>;
-        })}</div>
+            return <button type="button" key={perspective.name} aria-pressed={selected === index} onClick={() => setSelected(index)}><Icon size={21} strokeWidth={1.4} /><span><small>0<L>{index + 1}</L></small><L>{perspective.name}</L></span></button>;
+        })}</div></LocalizedProps>
         <div className={styles.rolePanel} aria-live="polite"><AnimatePresence initial={false} mode="wait"><motion.div key={current.name} initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduced ? 1 : 0 }} transition={{ duration: reduced ? 0 : .14 }}>
-            <h4>{current.title}</h4><p>{current.description}</p><ul>{current.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+            <h4><L>{current.title}</L></h4><p><L>{current.description}</L></p><ul>{current.features.map(feature => <li key={feature}><L>{feature}</L></li>)}</ul>
         </motion.div></AnimatePresence></div>
-        <p className={styles.note}>Matching informs the conversation. Employers retain responsibility for candidate review and final hiring decisions.</p>
+        <p className={styles.note}><L>Matching informs the conversation. Employers retain responsibility for candidate review and final hiring decisions.</L></p>
     </div>;
 }
 
@@ -33,7 +37,7 @@ export function ProjectMatchingFlow({ matching }: { matching: MatchingFlow }) {
     const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
     const active = matching.stages.find(stage => stage.id === (hover || selected)) || matching.stages[0];
     return <div data-project-matching className={styles.matching} style={{ "--flow-accent": accents[hover || selected] } as CSSProperties}>
-        <p className={styles.note}>Explore the responsibilities behind the match.</p>
+        <p className={styles.note}><L>Explore the responsibilities behind the match.</L></p>
         <DiagramFlow edges={matching.connections} emphasis={hover || selected} className={styles.matchingNodes} kind="matching">
             {matching.stages.map((stage, index) => {
                 const Icon = matchingIcons[stage.id as keyof typeof matchingIcons] || Files;
@@ -43,14 +47,14 @@ export function ProjectMatchingFlow({ matching }: { matching: MatchingFlow }) {
                     data-relationship={stage.id === selected ? "selected" : stage.id === hover ? "preview" : related ? "related" : "quiet"} aria-pressed={stage.id === selected}
                     style={{ "--accent": accents[stage.id], "--order": index } as CSSProperties}
                     onClick={() => setSelected(stage.id)} onFocus={() => { setHover(null); setSelected(stage.id); }} onPointerEnter={() => setHover(stage.id)} onPointerLeave={() => setHover(null)}>
-                    <span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")} / Processing responsibility</span>
-                    <span className={architecture.nodeHead}><Icon size={22} strokeWidth={1.4} /><span>{stage.label}</span></span>
+                    <span className={styles.stepNumber}><L>{String(index + 1).padStart(2, "0")}</L><L> / Processing responsibility</L></span>
+                    <span className={architecture.nodeHead}><Icon size={22} strokeWidth={1.4} /><span><L>{stage.label}</L></span></span>
                     <TechnologyMarks names={stage.technologies} className={architecture.marks} />
                 </button>;
             })}
         </DiagramFlow>
-        <div className={architecture.explanation} aria-live="polite"><AnimatePresence initial={false} mode="wait"><motion.div key={active.id} initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduced ? 1 : 0 }} transition={{ duration: reduced ? 0 : .12 }}><strong>{active.label}</strong><p>{active.description}</p></motion.div></AnimatePresence></div>
-        <p className={styles.note}>{matching.note}</p>
+        <div className={architecture.explanation} aria-live="polite"><AnimatePresence initial={false} mode="wait"><motion.div key={active.id} initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduced ? 1 : 0 }} transition={{ duration: reduced ? 0 : .12 }}><strong><L>{active.label}</L></strong><p><L>{active.description}</L></p></motion.div></AnimatePresence></div>
+        <p className={styles.note}><L>{matching.note}</L></p>
     </div>;
 }
 
@@ -58,13 +62,13 @@ export function ProjectSkillDemo({ demo }: { demo: NonNullable<ProjectCaseStudy[
     const [skills, setSkills] = useState(demo.candidateSkills);
     const matched = demo.requiredSkills.filter(skill => skills.includes(skill)), missing = demo.requiredSkills.filter(skill => !skills.includes(skill));
     return <details className={styles.demo} data-skill-demo>
-        <summary>Explore a skill-gap example<span>Illustrative matching demonstration — synthetic data.</span></summary>
-        <div className={styles.demoBody}><p>{demo.candidate}<br />{demo.role}</p>
-            <p>Required skills: {demo.requiredSkills.join(" · ")}</p>
-            <div className={styles.skillButtons} aria-label="Demonstration candidate skills">{demo.options.map(skill => <button type="button" key={skill} aria-pressed={skills.includes(skill)} onClick={() => setSkills(previous => previous.includes(skill) ? previous.filter(item => item !== skill) : [...previous, skill])}>{skill}</button>)}</div>
-            <div className={styles.skillOutput} aria-live="polite"><p><strong>Matching skills</strong>{matched.join(" · ") || "None selected"}</p><p><strong>Missing skills</strong>{missing.join(" · ") || "No gaps in this illustrative list"}</p>
-                <p><strong>Example learning suggestion</strong>{missing.length ? `Explore introductory learning resources for ${missing.join(" and ")}.` : "Explore advanced practice in the required skills."}</p></div>
-            <small>This is a direct comparison of fictional skill lists, not the original trained AI model. No matching percentage is generated.</small>
+        <summary><L>Explore a skill-gap example</L><span><L>Illustrative matching demonstration — synthetic data.</L></span></summary>
+        <div className={styles.demoBody}><p><L>{demo.candidate}</L><br /><L>{demo.role}</L></p>
+            <p><L>Required skills: </L><L>{demo.requiredSkills.join(" · ")}</L></p>
+            <LocalizedProps><div className={styles.skillButtons} aria-label="Demonstration candidate skills">{demo.options.map(skill => <button type="button" key={skill} aria-pressed={skills.includes(skill)} onClick={() => setSkills(previous => previous.includes(skill) ? previous.filter(item => item !== skill) : [...previous, skill])}><L>{skill}</L></button>)}</div></LocalizedProps>
+            <div className={styles.skillOutput} aria-live="polite"><p><strong><L>Matching skills</L></strong><L>{matched.join(" · ") || "None selected"}</L></p><p><strong><L>Missing skills</L></strong><L>{missing.join(" · ") || "No gaps in this illustrative list"}</L></p>
+                <p><strong><L>Example learning suggestion</L></strong><L>{missing.length ? `Explore introductory learning resources for ${missing.join(" and ")}.` : "Explore advanced practice in the required skills."}</L></p></div>
+            <small><L>This is a direct comparison of fictional skill lists, not the original trained AI model. No matching percentage is generated.</L></small>
         </div>
     </details>;
 }

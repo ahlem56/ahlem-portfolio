@@ -1,4 +1,8 @@
 "use client";
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { Weight, Package, Calculator, GitMerge, GitBranch, MessageSquareText, ScanText, BrainCircuit, Layers3, ClipboardList, UserCheck } from "lucide-react";
@@ -41,31 +45,31 @@ const edges = [
 ].map(list => list.map(([from, to]) => ({ from, to })));
 const accents = ["#a7c6ae", "#afaed3", "#cfb386"];
 function Forest() {
-    return <span className={styles.forest} aria-label="Conceptual Random Forest visualization"><span className={styles.treeGroup}>{[0, 1, 2].map(tree => <svg key={tree} viewBox="0 0 180 130" aria-hidden><path className={styles.branch} d="M90 12V28L48 57M90 28l42 29M48 57 24 91m24-34 23 34m61-34-23 34m23-34 24 34"/>{[[90,12],[48,57],[132,57]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="6"/>)}{[24,71,109,156].map(x => <rect key={x} x={x-5} y="89" width="10" height="10" rx="2"/>)}<path className={styles.merge} d="M24 106V116H156V106M90 116V130"/></svg>)}</span><span>Conceptual Random Forest visualization.</span><small>Parallel trees illustrated; actual trained configuration unspecified.</small></span>;
+    return <LocalizedProps><span className={styles.forest} aria-label="Conceptual Random Forest visualization"><span className={styles.treeGroup}>{[0, 1, 2].map(tree => <svg key={tree} viewBox="0 0 180 130" aria-hidden><path className={styles.branch} d="M90 12V28L48 57M90 28l42 29M48 57 24 91m24-34 23 34m61-34-23 34m23-34 24 34"/>{[[90,12],[48,57],[132,57]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="6"/>)}{[24,71,109,156].map(x => <rect key={x} x={x-5} y="89" width="10" height="10" rx="2"/>)}<path className={styles.merge} d="M24 106V116H156V106M90 116V130"/></svg>)}</span><span><L>Conceptual Random Forest visualization.</L></span><small><L>Parallel trees illustrated; actual trained configuration unspecified.</L></small></span></LocalizedProps>;
 }
 function EngineDiagram({ index, engine, selected, onSelect }: { index: number; engine: Engine; selected: string; onSelect: (id: string) => void }) {
     const [hover, setHover] = useState<string | null>(null);
     const active = hover || selected, list = stages[index];
     const current = list.find(stage => stage.id === active) || list[0];
     return <div className={styles.diagram} data-engine-diagram={index}>
-        <small className={styles.method}>{engine.method}</small><h5>{engine.title}</h5><p>{engine.description}</p>
+        <small className={styles.method}><L>{engine.method}</L></small><h5><L>{engine.title}</L></h5><p><L>{engine.description}</L></p>
         <DiagramFlow edges={edges[index]} emphasis={active} kind="pipeline" className={`${styles.flow} ${index === 0 ? styles.pricing : styles.language}`}>
             {list.map((stage, order) => { const Icon = stage.icon || BrainCircuit; const related = edges[index].some(edge => edge.from === active && edge.to === stage.id || edge.to === active && edge.from === stage.id); return <button key={stage.id} type="button" className={styles.node} data-flow-node={stage.id} data-kind={stage.kind} data-active={stage.id === active} data-related={related} data-engine-stage={stage.id} aria-pressed={stage.id === selected} style={{ "--order": order } as CSSProperties} onClick={() => onSelect(stage.id)} onFocus={() => onSelect(stage.id)} onPointerEnter={() => setHover(stage.id)} onPointerLeave={() => setHover(null)}>
-                <span className={styles.nodeTop}>{stage.technology ? <ProjectTechnologyIcon name={stage.technology} size={27}/> : <Icon size={26} strokeWidth={1.4} aria-hidden/>}<small>{stage.kind}</small></span><strong>{stage.label}</strong>
-                {stage.id === "weight" && <span className={styles.detail}>Numerical input · kg</span>}{stage.id === "category" && <span className={styles.detail}>Categorical input</span>}
-                {stage.id === "flask" && <span className={styles.detail}><ProjectTechnologyIcon name="Python" size={15}/> Python inference service</span>}
+                <span className={styles.nodeTop}>{stage.technology ? <ProjectTechnologyIcon name={stage.technology} size={27}/> : <Icon size={26} strokeWidth={1.4} aria-hidden/>}<small><L>{stage.kind}</L></small></span><strong><L>{stage.label}</L></strong>
+                {stage.id === "weight" && <span className={styles.detail}><L>Numerical input · kg</L></span>}{stage.id === "category" && <span className={styles.detail}><L>Categorical input</L></span>}
+                {stage.id === "flask" && <span className={styles.detail}><ProjectTechnologyIcon name="Python" size={15}/><L> Python inference service</L></span>}
                 {stage.id === "forest" && <Forest/>}
-                {stage.id === "price" && <span className={styles.detail}>Continuous numerical prediction · TND</span>}
-                {stage.id === "review" && <span className={styles.message}><q>It was an <mark>excellent experience!</mark></q><small>Illustrative passenger review</small></span>}
-                {stage.id === "text" && <span className={styles.words}><span>review</span><span>text</span><span>processing</span></span>}
-                {stage.id === "sentiment" && <span className={styles.detail}>BERT · identified in the CV</span>}
-                {stage.id === "rating" && <span className={styles.examples}>Positive / Neutral / Negative<small>Conceptual sentiment examples; exact model categories and star mapping unverified.</small></span>}
-                {stage.id === "complaint" && <span className={styles.message}><q>My parcel arrived later than expected.</q><small>Fictional complaint · no live classification</small></span>}
-                {stage.id === "severity" && <span className={styles.severity}><span>High</span><span>Medium</span><span>Low</span></span>}
-                {stage.id === "human" && <span className={styles.detail}>Prioritized queue · Human decision · Resolution</span>}
+                {stage.id === "price" && <span className={styles.detail}><L>Continuous numerical prediction · TND</L></span>}
+                {stage.id === "review" && <span className={styles.message}><q><L>It was an </L><mark><L>excellent experience!</L></mark></q><small><L>Illustrative passenger review</L></small></span>}
+                {stage.id === "text" && <span className={styles.words}><span><L>review</L></span><span><L>text</L></span><span><L>processing</L></span></span>}
+                {stage.id === "sentiment" && <span className={styles.detail}><L>BERT · identified in the CV</L></span>}
+                {stage.id === "rating" && <span className={styles.examples}><L>Positive / Neutral / Negative</L><small><L>Conceptual sentiment examples; exact model categories and star mapping unverified.</L></small></span>}
+                {stage.id === "complaint" && <span className={styles.message}><q><L>My parcel arrived later than expected.</L></q><small><L>Fictional complaint · no live classification</L></small></span>}
+                {stage.id === "severity" && <span className={styles.severity}><span><L>High</L></span><span><L>Medium</L></span><span><L>Low</L></span></span>}
+                {stage.id === "human" && <span className={styles.detail}><L>Prioritized queue · Human decision · Resolution</L></span>}
             </button>; })}
         </DiagramFlow>
-        <div className={styles.explanation} aria-live="polite"><strong>{current.label}</strong><p>{current.text}</p></div><p className={styles.note}>{engine.note}</p>
+        <div className={styles.explanation} aria-live="polite"><strong><L>{current.label}</L></strong><p><L>{current.text}</L></p></div><p className={styles.note}><L>{engine.note}</L></p>
     </div>;
 }
 export function ProjectMobilityEngines({ engines }: { engines: Engine[] }) {
@@ -87,7 +91,7 @@ export function ProjectMobilityEngines({ engines }: { engines: Engine[] }) {
         mutation.observe(box, { childList: true });
         return () => { observer.disconnect(); mutation.disconnect(); };
     }, []);
-    return <div ref={ref} className={styles.engines} data-ai-engines data-running={visible && !reduced} style={{ "--accent": accents[engine], "--flow-accent": accents[engine] } as CSSProperties}><h4>Three intelligent engines. One connected platform.</h4><p>Independent capabilities, each with its own inputs and purpose.</p><div className={styles.selectors} role="group" aria-label="AI engines">{engines.map((item, index) => <button key={item.name} type="button" aria-pressed={index === engine} onClick={() => setEngine(index)}><small>0{index+1}</small>{item.name}</button>)}</div>
+    return <div ref={ref} className={styles.engines} data-ai-engines data-running={visible && !reduced} style={{ "--accent": accents[engine], "--flow-accent": accents[engine] } as CSSProperties}><h4><L>Three intelligent engines. One connected platform.</L></h4><p><L>Independent capabilities, each with its own inputs and purpose.</L></p><LocalizedProps><div className={styles.selectors} role="group" aria-label="AI engines">{engines.map((item, index) => <button key={item.name} type="button" aria-pressed={index === engine} onClick={() => setEngine(index)}><small>0<L>{index+1}</L></small><L>{item.name}</L></button>)}</div></LocalizedProps>
         <div ref={frame} className={styles.engineFrame}><AnimatePresence mode="wait" initial={false}><motion.div key={engine} data-ai-engine={engine} initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: reduced ? 1 : 0 }} transition={{ duration: reduced ? 0 : .18 }}><EngineDiagram index={engine} engine={engines[engine]} selected={selections[engine]} onSelect={id => setSelections(previous => previous.map((value, index) => index === engine ? id : value))}/></motion.div></AnimatePresence></div>
     </div>;
 }

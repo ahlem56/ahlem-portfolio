@@ -622,3 +622,13 @@ body:has(.about-editorial-dialog) [data-slot="dialog-overlay"] { background: #09
   .philosophy-marquee .philosophy-marquee-cycle { width: 100%; flex-wrap: wrap; justify-content: center; gap: 24px; padding-right: 0; }
   .philosophy-marquee .marquee-track { overflow: visible; }
 }
+
+/* Recruiter controls: retain the existing composition and allow French copy to wrap. */
+.nav-desktop-links{gap:18px}.nav-cv{display:inline-flex;align-items:center;gap:7px;cursor:pointer}.cinematic-menu .nav-cv{display:inline-flex;align-items:center;gap:9px}.cinematic-nav[data-floating="true"]{width:min(980px,calc(100% - 32px))}.cinematic-menu{overflow-y:auto}.cinematic-menu>a{flex-shrink:0}.hero-cv{cursor:pointer}.hero-quick-links button{display:inline-flex;align-items:center;gap:10px}
+html[lang="fr"] .hero-wordmark h1{font-size:clamp(36px,6vw,88px);max-width:1200px;margin-inline:auto;text-wrap:balance}html[lang="fr"] .hero-intro{max-width:650px;margin-inline:auto}html[lang="fr"] .cinematic-menu>a{font-size:clamp(32px,6vw,64px)}
+@media(max-width:900px){.nav-language{display:none}.cinematic-menu{gap:14px;padding-top:max(100px,14svh)}.cinematic-menu>a{font-size:clamp(32px,6vw,64px)}html[lang="fr"] .hero-wordmark h1{font-size:clamp(33px,7vw,60px)}}
+@media(max-width:480px){html[lang="fr"] .hero-wordmark h1{font-size:clamp(32px,8vw,42px)}html[lang="fr"] .hero-intro{font-size:13px}html[lang="fr"] .hero-quick-links{gap:12px;flex-wrap:wrap}html[lang="fr"] .hero-quick-links button{font-size:11px}.cinematic-menu{gap:10px}.menu-footer{flex-wrap:wrap;gap:16px}}
+
+@media(max-width:480px){html[lang="fr"] .nav-identity>span{white-space:nowrap}html[lang="fr"] .nav-identity small{max-width:126px}html[lang="fr"] .nav-availability{max-width:84px;white-space:normal;font-size:8px;line-height:1.35}html[lang="fr"] .nav-end{gap:5px}}
+
+.nav-desktop-links a[aria-current="location"]{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--hero-sage)}.cinematic-menu>a[aria-current="location"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:9px;text-decoration-color:var(--hero-sage)}

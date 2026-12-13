@@ -1,5 +1,6 @@
 "use client"
 
+import { L } from "@/components/ui/localized"
 import * as React from "react"
 import { XIcon } from "lucide-react"
 import { Dialog as DialogPrimitive } from "radix-ui"
@@ -60,7 +61,7 @@ function DialogContent({
             className="absolute right-4 top-4 z-50 rounded-full p-1.5 text-muted-foreground hover:text-foreground bg-background/50 hover:bg-background/80 border border-border/50 backdrop-blur-xs cursor-pointer transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only"><L>Close</L></span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

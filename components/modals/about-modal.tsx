@@ -1,4 +1,8 @@
-﻿"use client";
+"use client";
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
 
 import type { RefObject } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -24,15 +28,15 @@ export function AboutModal({ open, onOpenChange, returnFocusRef }: AboutModalPro
           event.preventDefault();
           returnFocusRef.current?.focus({ preventScroll: true });
         }}>
-        <div className="about-modal-scroll" data-lenis-prevent="true" tabIndex={0}
+        <LocalizedProps><div className="about-modal-scroll" data-lenis-prevent="true" tabIndex={0}
           role="region" aria-label={article.title}>
           <DialogHeader className="about-modal-head">
-            <p className="about-editorial-label">{article.label}</p>
-            <DialogTitle className="about-modal-title">{article.title}</DialogTitle>
-            <DialogDescription className="sr-only">{article.keywords.join(" / ")}</DialogDescription>
+            <p className="about-editorial-label"><L>{article.label}</L></p>
+            <DialogTitle className="about-modal-title"><L>{article.title}</L></DialogTitle>
+            <DialogDescription className="sr-only"><L>{article.keywords.join(" / ")}</L></DialogDescription>
             <p className="about-modal-keywords">
               {article.keywords.map((keyword, index) => <span key={keyword}>
-                {index > 0 && <i aria-hidden="true">/</i>}{keyword}
+                {index > 0 && <i aria-hidden="true">/</i>}<L>{keyword}</L>
               </span>)}
             </p>
           </DialogHeader>
@@ -40,16 +44,16 @@ export function AboutModal({ open, onOpenChange, returnFocusRef }: AboutModalPro
             <p className="about-modal-intro"><RichText>{article.introduction}</RichText></p>
             {article.sections.map((section, index) => (
               <section key={section.title} className="about-modal-section">
-                <h3><span aria-hidden="true">0{index + 1}</span>{section.title}</h3>
-                <p>{section.body}</p>
+                <h3><span aria-hidden="true">0<L>{index + 1}</L></span><L>{section.title}</L></h3>
+                <p><L>{section.body}</L></p>
               </section>
             ))}
-            <div className="about-editorial-separator" aria-hidden="true">{article.separator}</div>
+            <div className="about-editorial-separator" aria-hidden="true"><L>{article.separator}</L></div>
             <footer className="about-modal-closing">
-              <p>{article.closing.map(line => <span key={line}>{line}</span>)}</p>
+              <p>{article.closing.map(line => <span key={line}><L>{line}</L></span>)}</p>
             </footer>
           </div>
-        </div>
+        </div></LocalizedProps>
       </DialogContent>
     </Dialog>
   );

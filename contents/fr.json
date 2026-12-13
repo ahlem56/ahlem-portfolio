@@ -1,0 +1,357 @@
+{
+    "about": {
+        "identifier": "[001]",
+        "title": "À PROPOS",
+        "headline": [
+            {
+                "text": "Je vais au-delà du modèle.",
+                "accent": false
+            },
+            {
+                "text": "Parce que l’intelligence seule ne suffit pas.",
+                "accent": true
+            },
+            {
+                "text": "Encore faut-il en faire une solution qui fonctionne réellement.",
+                "accent": false
+            }
+        ],
+        "paragraphs": [
+            "Ma curiosité se situe au croisement de l’intelligence artificielle et du génie logiciel. De l’orchestration d’agents LLM à la conception de pipelines RAG et au développement d’applications full-stack, je transforme des idées complexes en solutions concrètes et utiles.",
+            "Animée par la curiosité et l’envie de progresser, j’aborde la complexité, remets en question les approches établies et explore ce que l’intelligence peut apporter à l’ingénierie."
+        ],
+        "cta": "Lire la suite",
+        "card": {
+            "name": "AHLEM",
+            "signature": [
+                "Curieuse par nature.",
+                "Ingénieure par choix."
+            ],
+            "interactionLabel": "Carte interactive de présentation",
+            "instructions": "Faites glisser la carte pour la balancer. Utilisez les flèches gauche ou droite pour la déplacer ; appuyez sur échap pour l’immobiliser."
+        },
+        "modal": {
+            "label": "UN PEU PLUS SUR MOI / 001",
+            "title": "L’esprit derrière le code.",
+            "keywords": [
+                "Curiosité",
+                "Ingénierie",
+                "Intelligence"
+            ],
+            "introduction": "Je suis **Ahlem Bouchahoua**, ingénieure en IA et génie logiciel, basée en Tunisie. Diplômée d’**ESPRIT en 2026**, j’ai obtenu le diplôme national d’ingénieur en informatique, spécialité génie logiciel, avec la mention Excellente.",
+            "sections": [
+                {
+                    "title": "La curiosité me guide.",
+                    "body": "J’ai toujours aimé comprendre comment les choses fonctionnent, pourquoi elles fonctionnent ainsi et comment les améliorer. L’ingénierie me permet de donner une forme concrète à cette curiosité."
+                },
+                {
+                    "title": "Quand l’intelligence rencontre l’ingénierie.",
+                    "body": "Mon intérêt pour l’intelligence artificielle dépasse les modèles et les algorithmes. Ce qui me passionne, c’est de l’intégrer à des systèmes logiciels complets."
+                }
+            ],
+            "separator": "···",
+            "closing": [
+                "Toujours curieuse.",
+                "Toujours en évolution.",
+                "Toujours en train de créer."
+            ]
+        }
+    },
+    "manifesto": [
+        "RADICAL TRANSPARENCY",
+        "INTENTIONAL MINIMALISM",
+        "ARCHITECTURAL INTEGRITY",
+        "FIRST PRINCIPLES THINKING",
+        "PERFORMANCE WITHOUT COMPROMISE",
+        "SCALABLE VISION"
+    ],
+    "projects": [
+        {
+            "id": "pwc-audit-assistant",
+            "title": "Assistant d’audit IT intelligent",
+            "category": "IA générative à Logiciels d’entreprise",
+            "year": "2026",
+            "description": "Une plateforme d’audit qui transforme des observations structurées en rapports traçables, assistés par IA, grâce à l’orchestration multi-agents, à la recherche contextuelle et à la validation humaine.",
+            "image": "/projects/pwc/login.webp",
+            "repo": "",
+            "demo": "",
+            "stack": [
+                "LangChain",
+                "Azure OpenAI",
+                "RAG",
+                "FastAPI",
+                "React",
+                "Microsoft Azure"
+            ]
+        },
+        {
+            "id": "smartcruit",
+            "title": "SmartCruit",
+            "category": "Machine learning à NLP à Ingénierie full-stack",
+            "year": "2025",
+            "description": "Une plateforme de recrutement qui dépasse la recherche par mots-clés : analyse sémantique des CV, machine learning et recommandations personnalisées rapprochent les candidats des offres pertinentes.",
+            "image": "/projects/smartcruit/login.webp",
+            "repo": "",
+            "demo": "",
+            "stack": [
+                "Spring Boot",
+                "Angular",
+                "Python",
+                "spaCy",
+                "Sentence Transformers",
+                "Random Forest",
+                "MySQL"
+            ]
+        },
+        {
+            "id": "speedygo",
+            "title": "SpeedyGo",
+            "category": "IA appliquée à Mobilité intelligente à Ingénierie full-stack",
+            "year": "2025",
+            "description": "Une plateforme unifiée de mobilité et de logistique : réservation de trajets, covoiturage et livraison de colis, enrichis par la tarification prédictive, l’analyse des sentiments et la gestion intelligente des services.",
+            "image": "/projects/speedygo/HomePage.webp",
+            "repo": "",
+            "demo": "",
+            "stack": [
+                "Angular",
+                "Spring Boot",
+                "Python",
+                "Flask",
+                "Random Forest",
+                "NLP",
+                "MySQL",
+                "Google Maps API"
+            ]
+        }
+    ],
+    "roadmap": [
+        {
+            "id": "01",
+            "year": "2021",
+            "label": "LES DÉBUTS",
+            "heading": "Aux origines de ma curiosité.",
+            "organization": "Lycée El Menzeh 6",
+            "qualification": "Baccalauréat en sciences expérimentales",
+            "distinction": "Mention Très bien",
+            "description": "Baccalauréat obtenu avec la mention Très bien : les premières bases scientifiques de mon parcours d’ingénieure et un intérêt durable pour l’analyse et la résolution de problèmes.",
+            "stack": [
+                {
+                    "name": "Sciences",
+                    "key": "Sciences"
+                },
+                {
+                    "name": "Mathématiques",
+                    "key": "Mathématiques"
+                },
+                {
+                    "name": "Résolution de problèmes",
+                    "key": "Résolution de problèmes"
+                }
+            ]
+        },
+        {
+            "id": "02",
+            "year": "2021–2023",
+            "label": "CONSTRUIRE LES FONDATIONS",
+            "heading": "Apprendre à raisonner en ingénieure.",
+            "organization": "IPEIEM à Institut préparatoire aux études d’ingénieurs d’el Manar",
+            "logo": "/journey/ipeiem.png",
+            "qualification": "Cycle préparatoire aux études d’ingénieurs à MP (Mathématiques et Physique)",
+            "description": "Deux années de préparation intensive en mathématiques et physique (MP) au concours national d’entrée aux écoles d’ingénieurs, pour approfondir mes bases mathématiques, mon raisonnement analytique et ma rigueur intellectuelle.",
+            "stack": [
+                {
+                    "name": "Mathématiques",
+                    "key": "Mathématiques"
+                },
+                {
+                    "name": "Physique",
+                    "key": "Physique"
+                },
+                {
+                    "name": "Logique",
+                    "key": "Logique"
+                },
+                {
+                    "name": "Algorithmique",
+                    "key": "Algorithmique"
+                }
+            ]
+        },
+        {
+            "id": "03",
+            "year": "2023",
+            "label": "LA VOIE DE L’INGÉNIERIE",
+            "heading": "De la logique au logiciel.",
+            "organization": "ESPRIT à école supérieure privée d’ingénierie et de technologies",
+            "logo": "/journey/esprit.svg",
+            "qualification": "Ingénierie informatique à Génie logiciel",
+            "description": "Mon entrée en école d’ingénieurs marque un approfondissement de l’architecture logicielle, de la programmation, des bases de données et de la conception d’applications complètes.",
+            "stack": [
+                {
+                    "name": "Génie logiciel",
+                    "key": "Génie logiciel"
+                },
+                {
+                    "name": "Programmation orientée objet",
+                    "key": "Programmation orientée objet"
+                },
+                {
+                    "name": "Bases de données",
+                    "key": "Bases de données"
+                },
+                {
+                    "name": "Architecture logicielle",
+                    "key": "Architecture logicielle"
+                }
+            ]
+        },
+        {
+            "id": "04",
+            "year": "2024",
+            "label": "PREMIÈRE EXPÉRIENCE PROFESSIONNELLE",
+            "heading": "De la théorie au développement concret.",
+            "organization": "MEDIANET",
+            "logo": "/journey/medianet-transparent.png",
+            "qualification": "Stagiaire en développement web full-stack",
+            "period": "Juillet à août 2024",
+            "description": "Développement d’une plateforme communautaire de questions-réponses techniques : mettre mes connaissances en pratique dans une application fonctionnelle et renforcer mes compétences full-stack.",
+            "stack": [
+                {
+                    "name": "Laravel",
+                    "key": "Laravel",
+                    "icon": "/stack/laravel.svg",
+                    "technology": true
+                },
+                {
+                    "name": "React",
+                    "key": "React",
+                    "icon": "/stack/react.svg",
+                    "technology": true
+                },
+                {
+                    "name": "PHP",
+                    "key": "PHP",
+                    "icon": "/stack/php.svg",
+                    "technology": true
+                },
+                {
+                    "name": "MySQL",
+                    "key": "MySQL",
+                    "icon": "/stack/mysql.svg",
+                    "technology": true
+                }
+            ]
+        },
+        {
+            "id": "05",
+            "year": "2025",
+            "label": "LE VIRAGE VERS L’IA",
+            "heading": "Quand le logiciel devient intelligent.",
+            "organization": "MEDIANET",
+            "logo": "/journey/medianet-transparent.png",
+            "qualification": "Stagiaire ingénieure logiciel et IA",
+            "period": "Juin à août 2025",
+            "description": "Approfondissement de l’intelligence artificielle avec SmartCruit et des projets académiques comme SpeedyGo, en associant machine learning, traitement du langage naturel, rapprochement sémantique et services intelligents au développement full-stack.",
+            "stack": [
+                {
+                    "name": "Python",
+                    "key": "Python",
+                    "icon": "/stack/python.svg",
+                    "technology": true
+                },
+                {
+                    "name": "NLP",
+                    "key": "NLP"
+                },
+                {
+                    "name": "Machine learning",
+                    "key": "Machine learning"
+                },
+                {
+                    "name": "Spring Boot",
+                    "key": "Spring Boot",
+                    "icon": "/stack/toolkit/spring.svg",
+                    "technology": true
+                },
+                {
+                    "name": "Angular",
+                    "key": "Angular",
+                    "icon": "/stack/toolkit/angular.svg",
+                    "technology": true
+                }
+            ],
+            "emphasis": true
+        },
+        {
+            "id": "06",
+            "year": "2026",
+            "label": "UN NOUVEAU CHAPITRE",
+            "heading": "Concevoir l’intelligence.",
+            "organization": "PwC Tunisie à Risk Assurance Services",
+            "logo": "/journey/pwc.svg",
+            "qualification": "Stagiaire ingénieure IA à Projet de fin d’études",
+            "period": "Février à juillet 2026",
+            "description": "Conception et développement d’un assistant d’audit IT combinant orchestration multi-agents, génération augmentée par la recherche, services cloud et gouvernance de l’IA centrée sur l’humain.",
+            "stack": [
+                {
+                    "name": "LangChain",
+                    "key": "LangChain",
+                    "icon": "/stack/toolkit/langchain.svg",
+                    "technology": true
+                },
+                {
+                    "name": "RAG",
+                    "key": "RAG"
+                },
+                {
+                    "name": "Azure OpenAI",
+                    "key": "Azure OpenAI",
+                    "icon": "/stack/toolkit/azure-openai.svg",
+                    "technology": true
+                },
+                {
+                    "name": "FastAPI",
+                    "key": "FastAPI",
+                    "icon": "/stack/toolkit/fastapi.svg",
+                    "technology": true
+                },
+                {
+                    "name": "React",
+                    "key": "React",
+                    "icon": "/stack/react.svg",
+                    "technology": true
+                }
+            ],
+            "achievement": {
+                "qualification": "Diplôme national d’ingénieur en informatique",
+                "specialization": "Génie logiciel",
+                "institution": "ESPRIT",
+                "distinction": "Mention Excellente"
+            }
+        },
+        {
+            "id": "07",
+            "year": "AUJOURD’HUI",
+            "label": "LA SUITE DU PARCOURS",
+            "heading": "Toujours en évolution.",
+            "organization": "Ingénieure en IA et génie logiciel",
+            "qualification": "",
+            "description": "J’approfondis mes compétences en intelligence artificielle, machine learning et technologies cloud, tout en recherchant une première opportunité d’ingénieure à temps plein pour contribuer à des projets utiles et techniquement ambitieux.",
+            "stack": [
+                {
+                    "name": "IA générative",
+                    "key": "IA générative"
+                },
+                {
+                    "name": "Technologies cloud",
+                    "key": "Technologies cloud"
+                },
+                {
+                    "name": "Formation continue",
+                    "key": "Formation continue"
+                }
+            ],
+            "availability": "Ouverte aux opportunités"
+        }
+    ]
+}

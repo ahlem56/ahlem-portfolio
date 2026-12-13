@@ -1,3 +1,6 @@
+
+import { L } from "@/components/ui/localized";
+
 import {
     Dialog,
     DialogContent,
@@ -32,10 +35,10 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
                 <div className="relative px-8 pt-8 pb-4 shrink-0">
                     <DialogHeader className="gap-3">
                         <DialogTitle className="text-2xl font-bold tracking-tight">
-                            {dict.contactMe}
+                            <L>{dict.contactMe}</L>
                         </DialogTitle>
                         <DialogDescription className="text-muted-foreground text-sm leading-relaxed">
-                            {dict.contactModalDescription}
+                            <L>{dict.contactModalDescription}</L>
                         </DialogDescription>
                     </DialogHeader>
                 </div>
@@ -50,7 +53,7 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
                                 <Mail className="w-3.5 h-3.5 text-foreground" />
                             </div>
                             <span className="text-foreground tracking-wide font-medium text-sm group-hover:text-background transition-colors duration-500">
-                                {content.contact.email}
+                                <L>{content.contact.email}</L>
                             </span>
                         </a>
 
@@ -62,7 +65,7 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
                                 <Phone className="w-3.5 h-3.5 text-foreground" />
                             </div>
                             <span className="text-foreground tracking-wide font-medium text-sm group-hover:text-background transition-colors duration-500">
-                                {content.contact.phone}
+                                <L>{content.contact.phone}</L>
                             </span>
                         </a>
                     </div>
@@ -76,7 +79,7 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
                                     shineClassName="w-4 bg-background/20 dark:bg-background/20"
                                 >
                                     <span className="relative z-10 flex items-center gap-2 text-xs tracking-widest uppercase font-medium">
-                                        {link.label}
+                                        <L>{link.label}</L>
                                         <ArrowUpRight className="w-3 h-3 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
                                     </span>
                                 </ShineButton>

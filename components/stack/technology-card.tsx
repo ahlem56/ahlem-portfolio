@@ -1,4 +1,8 @@
 "use client";
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -46,8 +50,8 @@ export function TechnologyCard({ technology, duplicate, onActive }: {
     const Icon = "concept" in technology.icon ? conceptIcons[technology.icon.concept] : null;
     const children = <>
         <span className={styles.logo} aria-hidden="true">
-            {"src" in technology.icon ? <Image src={technology.icon.src} alt="" width={26} height={26} loading="eager" unoptimized className={technology.icon.light ? styles.lightLogo : undefined} /> : Icon ? <Icon size={25} strokeWidth={1.5} /> : null}
-        </span><span>{technology.name}</span>
+            {"src" in technology.icon ? <LocalizedProps><Image src={technology.icon.src} alt="" width={26} height={26} loading="eager" unoptimized className={technology.icon.light ? styles.lightLogo : undefined} /></LocalizedProps> : Icon ? <Icon size={25} strokeWidth={1.5} /> : null}
+        </span><span><L>{technology.name}</L></span>
     </>;
     const shared = {
         ref: trigger, className: styles.card, "data-technology": technology.id,
@@ -63,9 +67,9 @@ export function TechnologyCard({ technology, duplicate, onActive }: {
         {position && createPortal(<div id={id} role="tooltip" className={styles.tooltip}
             style={{ left: position.left, top: position.top, transform: position.below ? undefined : "translateY(-100%)" }}
             onPointerEnter={cancelClose} onPointerLeave={scheduleClose}>
-            <span className={styles.experience}>{experienceLabels[technology.experienceType]}</span>
-            <strong>{technology.name}</strong><p>{technology.description}</p>
-            {technology.documentedProjects && <span className={styles.project}>{technology.documentedProjects}</span>}
+            <span className={styles.experience}><L>{experienceLabels[technology.experienceType]}</L></span>
+            <strong><L>{technology.name}</L></strong><p><L>{technology.description}</L></p>
+            {technology.documentedProjects && <span className={styles.project}><L>{technology.documentedProjects}</L></span>}
         </div>, document.body)}
     </>;
 }

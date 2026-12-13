@@ -11,3 +11,5 @@
 @media(prefers-reduced-motion:reduce){.section *{animation:none!important;transition:none!important}.section [data-contact-reveal]{opacity:1!important;transform:none!important}.section [data-contact-headline-line]{opacity:1!important;transform:none!important}.magnetic{transform:none!important}}
 
 @media(max-width:600px){.section:lang(tr) .invitation h3{font-size:clamp(32px,10vw,44px)}}
+
+.professionalLinks button[data-cv-trigger]{display:flex;align-items:center;gap:9px;color:#b7c4ac;font-size:12px;min-height:48px;cursor:pointer;text-align:left;flex-wrap:wrap}.professionalLinks button[data-cv-trigger]:focus-visible{outline:2px solid #a9bd99;outline-offset:3px}

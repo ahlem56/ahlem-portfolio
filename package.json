@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "translations": "node scripts/build-translations.cjs",
+    "prebuild": "npm run translations"
   },
   "dependencies": {
     "clsx": "^2.1.1",

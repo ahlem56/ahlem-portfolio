@@ -1,5 +1,9 @@
 "use client";
 
+import { L } from "@/components/ui/localized";
+
+
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -84,7 +88,7 @@ export function Preloader() {
 
                             <div className="absolute inset-3 rounded-full border border-border/50 bg-secondary/5 backdrop-blur-md" />
 
-                            <span className="relative z-10 text-3xl font-semibold tracking-tighter">ab<span className="nav-brand-dot">.</span></span>
+                            <span className="relative z-10 text-3xl font-semibold tracking-tighter"><L>ab</L><span className="nav-brand-dot">.</span></span>
                         </div>
 
                     </motion.div>

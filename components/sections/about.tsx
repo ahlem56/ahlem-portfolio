@@ -1,4 +1,8 @@
-﻿"use client";
+"use client";
+
+import { L, LocalizedProps } from "@/components/ui/localized";
+
+
 
 import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
@@ -20,9 +24,9 @@ function RevealWord({ word, index, count, progress }: {
   const opacity = useTransform(progress, value => Math.max(0, Math.min(1, (value - start) / (end - start))));
   return (
     <span className="about-word">
-      <span className="about-word-base">{word.text}</span>
+      <span className="about-word-base"><L>{word.text}</L></span>
       <motion.span className={`about-word-ink${word.accent ? " about-word-accent" : ""}`} style={{ opacity }}>
-        {word.text}
+        <L>{word.text}</L>
       </motion.span>
     </span>
   );
@@ -41,32 +45,32 @@ export default function About() {
     <div className="about-introduction">
       <div className="about-editorial-grid">
         <header className="about-section-marker">
-          <span className="about-section-number">{about.identifier}</span>
-          <h2 id="about-title">{about.title}</h2>
+          <span className="about-section-number"><L>{about.identifier}</L></span>
+          <h2 id="about-title"><L>{about.title}</L></h2>
         </header>
         <div className="about-copy">
-          <h3 ref={statement} className="about-statement" aria-label={about.headline.map(sentence => sentence.text).join(" ")}>
+          <LocalizedProps><h3 ref={statement} className="about-statement" aria-label={about.headline.map(sentence => sentence.text).join(" ")}>
             <span aria-hidden="true">
               {words.map((word, index) => (
                 <span key={`${index}-${word.text}`}>
                   <RevealWord word={word} index={index} count={words.length} progress={scrollYProgress} />
-                  {index < words.length - 1 ? " " : null}
+                  <L>{index < words.length - 1 ? " " : null}</L>
                 </span>
               ))}
             </span>
-          </h3>
+          </h3></LocalizedProps>
           <div className="about-paragraphs">
             {about.paragraphs.map((paragraph, index) => (
               <motion.p key={paragraph} initial={{ opacity: 0.65, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-24px" }}
                 transition={{ duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}>
-                {paragraph}
+                <L>{paragraph}</L>
               </motion.p>
             ))}
           </div>
           <button ref={trigger} type="button" className="about-read-more" onClick={() => setIsOpen(true)}
             aria-haspopup="dialog" aria-expanded={isOpen}>
-            <span>{about.cta}</span><ArrowRight size={20} aria-hidden="true" />
+            <span><L>{about.cta}</L></span><ArrowRight size={20} aria-hidden="true" />
           </button>
         </div>
         <div className="about-card-wrap"><HangingProfile /></div>

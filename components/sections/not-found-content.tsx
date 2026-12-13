@@ -1,3 +1,6 @@
+
+import { L } from "@/components/ui/localized";
+
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { InteractiveParticles } from "@/components/effects/interactive-particles";
@@ -25,12 +28,12 @@ export function NotFoundContent({ dict }: NotFoundContentProps) {
                     </h1>
 
                     <span className="absolute text-2xl sm:text-3xl md:text-4xl font-black tracking-[0.25em] text-foreground uppercase drop-shadow-sm font-sans animate-pulse">
-                        {dict.notFound.title}
+                        <L>{dict.notFound.title}</L>
                     </span>
                 </div>
 
                 <p className="text-muted-foreground text-sm sm:text-base font-light leading-relaxed max-w-md mb-8 select-none">
-                    {dict.notFound.description}
+                    <L>{dict.notFound.description}</L>
                 </p>
 
                 <div>
@@ -42,7 +45,7 @@ export function NotFoundContent({ dict }: NotFoundContentProps) {
                             <div className="relative h-full w-8 bg-background/20 dark:bg-foreground/10" />
                         </div>
                         <span className="relative z-10 flex items-center gap-2 text-xs font-bold tracking-[0.15em] uppercase">
-                            {dict.notFound.goHome}
+                            <L>{dict.notFound.goHome}</L>
                             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-500 group-hover:translate-x-1" />
                         </span>
                     </Link>
