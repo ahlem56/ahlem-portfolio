@@ -17,6 +17,7 @@ export function BlurReveal({
 }: BlurRevealProps) {
     return (
         <motion.div
+            data-blur-reveal
             initial={{ opacity: 0, filter: "blur(15px)", y: 30 }}
             whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             viewport={{ once: false, margin: "-60px" }}

@@ -71,7 +71,7 @@ export default function Hero({ progress }: { progress: MotionValue<number> }) {
       <motion.div className="hero-portrait" style={{ scale: portraitScale, filter: portraitFilter, opacity: portraitOpacity }}>
         <motion.div className="hero-portrait-entrance" variants={portraitReveal}>
           <LocalizedProps><Image src={profile.portrait} alt="Ahlem Bouchahoua, AI and Software Engineer"
-            fill priority sizes="(max-width: 600px) 112vw, (max-width: 800px) 78vw, 640px"
+            fill priority sizes="(max-width: 480px) 100vw, (max-width: 800px) 480px, 640px"
             className="hero-photo" /></LocalizedProps>
         </motion.div>
       </motion.div>
